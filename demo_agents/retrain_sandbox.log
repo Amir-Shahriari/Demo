@@ -1,0 +1,11 @@
+[smoke-test] Training quantum_only  seed=42  Node_476 -> Node_449  scenario_id=seed191664964_s1
+
+Traceback (most recent call last):
+  File "C:\Users\amirh\Desktop\Demo - Copy\scripts\run_demo_source_ablation.py", line 683, in <module>
+    main()
+  File "C:\Users\amirh\Desktop\Demo - Copy\scripts\run_demo_source_ablation.py", line 496, in main
+    print("[smoke-test] \u2500\u2500 RESULT \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500", flush=True)
+  File "C:\Users\amirh\miniconda3\envs\myproject\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 13-14: character maps to <undefined>

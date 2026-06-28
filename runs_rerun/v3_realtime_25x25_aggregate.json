@@ -1,0 +1,118 @@
+{
+  "inf": {
+    "A": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 521.0209,
+      "mean_cost_ratio": 11.9246,
+      "mean_decision_time_ms": 29.929,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "B": {
+      "n_cells": 6,
+      "reach_count": 5,
+      "mean_cost": 949.919,
+      "mean_cost_ratio": 22.0686,
+      "mean_decision_time_ms": 868.582,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "C": {
+      "n_cells": 6,
+      "reach_count": 5,
+      "mean_cost": 1544.119,
+      "mean_cost_ratio": 37.0595,
+      "mean_decision_time_ms": 1433.764,
+      "mean_lambda_effective": 0.9985,
+      "mean_max_similarity": 0.9985
+    }
+  },
+  "50": {
+    "A": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 521.0209,
+      "mean_cost_ratio": 11.9246,
+      "mean_decision_time_ms": 21.375,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "B": {
+      "n_cells": 6,
+      "reach_count": 5,
+      "mean_cost": 972.3575,
+      "mean_cost_ratio": 22.5934,
+      "mean_decision_time_ms": 806.483,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "C": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 1606.6603,
+      "mean_cost_ratio": 36.4222,
+      "mean_decision_time_ms": 1013.235,
+      "mean_lambda_effective": 0.9986,
+      "mean_max_similarity": 0.9986
+    }
+  },
+  "30": {
+    "A": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 686.0083,
+      "mean_cost_ratio": 15.2033,
+      "mean_decision_time_ms": 29.155,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "B": {
+      "n_cells": 6,
+      "reach_count": 5,
+      "mean_cost": 1198.4893,
+      "mean_cost_ratio": 27.866,
+      "mean_decision_time_ms": 981.314,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "C": {
+      "n_cells": 6,
+      "reach_count": 5,
+      "mean_cost": 2174.3502,
+      "mean_cost_ratio": 52.5397,
+      "mean_decision_time_ms": 2218.999,
+      "mean_lambda_effective": 0.9981,
+      "mean_max_similarity": 0.9981
+    }
+  },
+  "15": {
+    "A": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 520.1571,
+      "mean_cost_ratio": 11.7983,
+      "mean_decision_time_ms": 26.22,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "B": {
+      "n_cells": 6,
+      "reach_count": 6,
+      "mean_cost": 1438.2526,
+      "mean_cost_ratio": 29.9753,
+      "mean_decision_time_ms": 987.966,
+      "mean_lambda_effective": null,
+      "mean_max_similarity": null
+    },
+    "C": {
+      "n_cells": 6,
+      "reach_count": 4,
+      "mean_cost": 839.4064,
+      "mean_cost_ratio": 19.6723,
+      "mean_decision_time_ms": 1600.735,
+      "mean_lambda_effective": 0.9981,
+      "mean_max_similarity": 0.9981
+    }
+  }
+}

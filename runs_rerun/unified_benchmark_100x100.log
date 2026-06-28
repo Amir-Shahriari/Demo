@@ -1,0 +1,655 @@
+QWarm-RL Unified Benchmark — 100×100 grid
+  5 conditions × 4 regimes
+  25 cells from runs\sweep_v1_on_100x100.json
+  Output: runs\unified_benchmark_100x100.json
+
+
+[ 1/25]  cell=seed42_seed191664964_s0  Node_639 -> Node_8583
+  dijkstra_ref=59.50
+    static   V1     reach=True  cost=3897.87 ratio=65.51 dt=87ms npert=0
+    static   V2     reach=True  cost=4078.67 ratio=68.55 dt=1517ms npert=0
+    static   V3     reach=True  cost=3851.59 ratio=64.73 dt=1504ms npert=0
+    static   Astar  reach=False cost=inf ratio=inf dt=0ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=308ms npert=0
+    light    V1     reach=True  cost=6347.67 ratio=106.68 dt=132ms npert=7
+    light    V2     reach=True  cost=3715.99 ratio=62.45 dt=1373ms npert=4
+    light    V3     reach=True  cost=3851.59 ratio=64.73 dt=1472ms npert=4
+    light    Astar  reach=False cost=inf ratio=inf dt=0ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=351ms npert=19
+    medium   V1     reach=True  cost=3897.87 ratio=65.51 dt=95ms npert=7
+    medium   V2     reach=True  cost=6200.63 ratio=104.21 dt=2346ms npert=11
+    medium   V3     reach=True  cost=2570.94 ratio=43.21 dt=1070ms npert=4
+    medium   Astar  reach=False cost=inf ratio=inf dt=0ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=404ms npert=33
+    heavy    V1     reach=True  cost=3000.65 ratio=50.43 dt=69ms npert=10
+    heavy    V2     reach=True  cost=4078.67 ratio=68.55 dt=2013ms npert=15
+    heavy    V3     reach=True  cost=6302.06 ratio=105.92 dt=2669ms npert=22
+    heavy    Astar  reach=False cost=inf ratio=inf dt=0ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=519ms npert=66
+
+[ 2/25]  cell=seed42_seed191664964_s1  Node_9676 -> Node_4109
+  dijkstra_ref=62.83
+    static   V1     reach=False cost=inf ratio=inf dt=583ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=8217ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=8390ms npert=0
+    static   Astar  reach=True  cost=92.22 ratio=1.47 dt=6ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=591ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=603ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=7987ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=8308ms npert=19
+    light    Astar  reach=True  cost=92.22 ratio=1.47 dt=5ms npert=0
+    light    Cold   reach=True  cost=17201.20 ratio=273.76 dt=538ms npert=18
+    medium   V1     reach=False cost=inf ratio=inf dt=606ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=7848ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=8238ms npert=33
+    medium   Astar  reach=True  cost=92.22 ratio=1.47 dt=6ms npert=0
+    medium   Cold   reach=True  cost=17976.61 ratio=286.10 dt=615ms npert=31
+    heavy    V1     reach=False cost=inf ratio=inf dt=665ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=10905ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=11458ms npert=66
+    heavy    Astar  reach=True  cost=92.22 ratio=1.47 dt=4ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=655ms npert=65
+
+[ 3/25]  cell=seed42_seed191664964_s2  Node_6699 -> Node_9404
+  dijkstra_ref=72.48
+    static   V1     reach=True  cost=6353.61 ratio=87.66 dt=198ms npert=0
+    static   V2     reach=True  cost=4178.34 ratio=57.65 dt=1821ms npert=0
+    static   V3     reach=True  cost=4178.34 ratio=57.65 dt=1832ms npert=0
+    static   Astar  reach=True  cost=88.47 ratio=1.22 dt=9ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=603ms npert=0
+    light    V1     reach=True  cost=6353.61 ratio=87.66 dt=213ms npert=6
+    light    V2     reach=True  cost=4178.34 ratio=57.65 dt=1769ms npert=4
+    light    V3     reach=True  cost=3291.18 ratio=45.41 dt=1442ms npert=3
+    light    Astar  reach=True  cost=88.47 ratio=1.22 dt=10ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=603ms npert=19
+    medium   V1     reach=True  cost=5648.12 ratio=77.92 dt=175ms npert=9
+    medium   V2     reach=True  cost=4028.00 ratio=55.57 dt=1650ms npert=6
+    medium   V3     reach=True  cost=4585.44 ratio=63.26 dt=1969ms npert=7
+    medium   Astar  reach=True  cost=88.47 ratio=1.22 dt=10ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=592ms npert=33
+    heavy    V1     reach=True  cost=5099.65 ratio=70.36 dt=176ms npert=17
+    heavy    V2     reach=True  cost=2895.68 ratio=39.95 dt=1149ms npert=9
+    heavy    V3     reach=False cost=inf ratio=inf dt=6317ms npert=51
+    heavy    Astar  reach=True  cost=88.47 ratio=1.22 dt=9ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=636ms npert=66
+
+[ 4/25]  cell=seed42_seed191664964_s3  Node_7003 -> Node_973
+  dijkstra_ref=66.41
+    static   V1     reach=False cost=inf ratio=inf dt=583ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=8165ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=10848ms npert=0
+    static   Astar  reach=True  cost=100.08 ratio=1.51 dt=46ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=613ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=626ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=10928ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=11510ms npert=19
+    light    Astar  reach=True  cost=100.08 ratio=1.51 dt=45ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=627ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=637ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=10393ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=6708ms npert=33
+    medium   Astar  reach=True  cost=100.08 ratio=1.51 dt=55ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=334ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=342ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=5392ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=6978ms npert=66
+    heavy    Astar  reach=True  cost=100.08 ratio=1.51 dt=43ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=355ms npert=66
+
+[ 5/25]  cell=seed42_seed191664964_s4  Node_1398 -> Node_8328
+  dijkstra_ref=69.21
+    static   V1     reach=False cost=inf ratio=inf dt=306ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=6469ms npert=0
+    static   V3     reach=True  cost=15392.18 ratio=222.39 dt=5573ms npert=0
+    static   Astar  reach=True  cost=83.45 ratio=1.21 dt=12ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=191ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=319ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=6528ms npert=19
+    light    V3     reach=True  cost=5686.28 ratio=82.16 dt=2153ms npert=6
+    light    Astar  reach=True  cost=83.45 ratio=1.21 dt=16ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=339ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=344ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=6580ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=6938ms npert=33
+    medium   Astar  reach=True  cost=83.45 ratio=1.21 dt=15ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=336ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=164ms npert=30
+    heavy    V2     reach=True  cost=9630.35 ratio=139.14 dt=3471ms npert=34
+    heavy    V3     reach=True  cost=15641.87 ratio=226.00 dt=5730ms npert=54
+    heavy    Astar  reach=True  cost=83.45 ratio=1.21 dt=14ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=133ms npert=25
+
+[ 6/25]  cell=seed1337_seed1173222464_s0  Node_8905 -> Node_4587
+  dijkstra_ref=68.30
+    static   V1     reach=False cost=inf ratio=inf dt=305ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=6740ms npert=0
+    static   V3     reach=True  cost=13288.62 ratio=194.55 dt=5091ms npert=0
+    static   Astar  reach=True  cost=91.14 ratio=1.33 dt=46ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=319ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=332ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=4338ms npert=13
+    light    V3     reach=False cost=inf ratio=inf dt=7328ms npert=19
+    light    Astar  reach=True  cost=91.14 ratio=1.33 dt=154ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=336ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=263ms npert=25
+    medium   V2     reach=True  cost=14249.31 ratio=208.62 dt=3895ms npert=24
+    medium   V3     reach=False cost=inf ratio=inf dt=5594ms npert=33
+    medium   Astar  reach=True  cost=91.14 ratio=1.33 dt=225ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=338ms npert=33
+    heavy    V1     reach=True  cost=10747.60 ratio=157.35 dt=196ms npert=36
+    heavy    V2     reach=False cost=inf ratio=inf dt=5141ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=5528ms npert=66
+    heavy    Astar  reach=True  cost=91.14 ratio=1.33 dt=39ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=356ms npert=66
+
+[ 7/25]  cell=seed1337_seed1173222464_s1  Node_4596 -> Node_8916
+  dijkstra_ref=73.46
+    static   V1     reach=False cost=inf ratio=inf dt=247ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=3007ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=3202ms npert=0
+    static   Astar  reach=True  cost=91.21 ratio=1.24 dt=17ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=246ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=332ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=5258ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=5566ms npert=19
+    light    Astar  reach=True  cost=91.21 ratio=1.24 dt=16ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=334ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=346ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=5034ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=5561ms npert=33
+    medium   Astar  reach=True  cost=91.21 ratio=1.24 dt=15ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=357ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=353ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=5152ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=5536ms npert=66
+    heavy    Astar  reach=True  cost=91.21 ratio=1.24 dt=18ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=468ms npert=66
+
+[ 8/25]  cell=seed1337_seed1173222464_s2  Node_655 -> Node_7203
+  dijkstra_ref=74.04
+    static   V1     reach=False cost=inf ratio=inf dt=306ms npert=0
+    static   V2     reach=True  cost=10072.67 ratio=136.05 dt=3109ms npert=0
+    static   V3     reach=True  cost=9271.55 ratio=125.23 dt=2949ms npert=0
+    static   Astar  reach=True  cost=80.81 ratio=1.09 dt=10ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=639ms npert=0
+    light    V1     reach=True  cost=15547.07 ratio=209.99 dt=490ms npert=16
+    light    V2     reach=False cost=inf ratio=inf dt=21998ms npert=19
+    light    V3     reach=True  cost=9747.56 ratio=131.66 dt=6316ms npert=10
+    light    Astar  reach=True  cost=80.81 ratio=1.09 dt=9ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=491ms npert=19
+    medium   V1     reach=True  cost=7675.69 ratio=103.67 dt=226ms npert=13
+    medium   V2     reach=False cost=inf ratio=inf dt=8968ms npert=33
+    medium   V3     reach=True  cost=8903.70 ratio=120.26 dt=3525ms npert=15
+    medium   Astar  reach=True  cost=80.81 ratio=1.09 dt=10ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=334ms npert=33
+    heavy    V1     reach=True  cost=8592.67 ratio=116.06 dt=164ms npert=30
+    heavy    V2     reach=False cost=inf ratio=inf dt=4907ms npert=58
+    heavy    V3     reach=True  cost=8999.54 ratio=121.55 dt=8738ms npert=31
+    heavy    Astar  reach=True  cost=80.81 ratio=1.09 dt=8ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=1515ms npert=66
+
+[ 9/25]  cell=seed1337_seed1173222464_s3  Node_6288 -> Node_9609
+  dijkstra_ref=58.50
+    static   V1     reach=True  cost=8506.27 ratio=145.40 dt=522ms npert=0
+    static   V2     reach=True  cost=14089.20 ratio=240.83 dt=11893ms npert=0
+    static   V3     reach=True  cost=10412.94 ratio=177.99 dt=9328ms npert=0
+    static   Astar  reach=True  cost=76.02 ratio=1.30 dt=4ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1267ms npert=0
+    light    V1     reach=True  cost=9538.89 ratio=163.05 dt=547ms npert=10
+    light    V2     reach=False cost=inf ratio=inf dt=14514ms npert=16
+    light    V3     reach=True  cost=9750.82 ratio=166.67 dt=10082ms npert=10
+    light    Astar  reach=True  cost=76.02 ratio=1.30 dt=3ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=1232ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=985ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=13968ms npert=27
+    medium   V3     reach=False cost=inf ratio=inf dt=4531ms npert=22
+    medium   Astar  reach=True  cost=76.02 ratio=1.30 dt=3ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=347ms npert=33
+    heavy    V1     reach=True  cost=13518.85 ratio=231.08 dt=253ms npert=47
+    heavy    V2     reach=True  cost=5427.06 ratio=92.76 dt=1564ms npert=19
+    heavy    V3     reach=True  cost=13021.79 ratio=222.58 dt=4970ms npert=47
+    heavy    Astar  reach=True  cost=76.02 ratio=1.30 dt=3ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=357ms npert=66
+
+[10/25]  cell=seed1337_seed1173222464_s4  Node_1336 -> Node_7099
+  dijkstra_ref=49.25
+    static   V1     reach=False cost=inf ratio=inf dt=320ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=5093ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=5271ms npert=0
+    static   Astar  reach=True  cost=72.11 ratio=1.46 dt=24ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1376ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=1022ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=17546ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=13109ms npert=15
+    light    Astar  reach=True  cost=72.11 ratio=1.46 dt=24ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=1187ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=1206ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=17256ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=10178ms npert=33
+    medium   Astar  reach=True  cost=72.11 ratio=1.46 dt=18ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=350ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=362ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=2525ms npert=30
+    heavy    V3     reach=False cost=inf ratio=inf dt=4979ms npert=59
+    heavy    Astar  reach=True  cost=72.11 ratio=1.46 dt=19ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=358ms npert=66
+
+[11/25]  cell=seed2024_seed518677876_s0  Node_9959 -> Node_786
+  dijkstra_ref=75.87
+    static   V1     reach=True  cost=6465.70 ratio=85.22 dt=94ms npert=0
+    static   V2     reach=True  cost=4536.66 ratio=59.79 dt=838ms npert=0
+    static   V3     reach=True  cost=9776.11 ratio=128.85 dt=1783ms npert=0
+    static   Astar  reach=True  cost=80.59 ratio=1.06 dt=5ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=269ms npert=0
+    light    V1     reach=True  cost=1871.93 ratio=24.67 dt=38ms npert=2
+    light    V2     reach=True  cost=8934.50 ratio=117.76 dt=2413ms npert=9
+    light    V3     reach=True  cost=10007.44 ratio=131.90 dt=2879ms npert=10
+    light    Astar  reach=True  cost=80.59 ratio=1.06 dt=3ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=341ms npert=19
+    medium   V1     reach=True  cost=6714.76 ratio=88.50 dt=678ms npert=12
+    medium   V2     reach=True  cost=8075.67 ratio=106.44 dt=10813ms npert=14
+    medium   V3     reach=True  cost=8413.15 ratio=110.89 dt=3412ms npert=14
+    medium   Astar  reach=True  cost=80.59 ratio=1.06 dt=4ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=362ms npert=33
+    heavy    V1     reach=True  cost=5951.73 ratio=78.44 dt=123ms npert=21
+    heavy    V2     reach=True  cost=5795.32 ratio=76.38 dt=5064ms npert=20
+    heavy    V3     reach=True  cost=5749.26 ratio=75.78 dt=9369ms npert=19
+    heavy    Astar  reach=True  cost=80.59 ratio=1.06 dt=5ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=1215ms npert=66
+
+[12/25]  cell=seed2024_seed518677876_s1  Node_1423 -> Node_8680
+  dijkstra_ref=60.50
+    static   V1     reach=False cost=inf ratio=inf dt=1381ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=18798ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=19980ms npert=0
+    static   Astar  reach=True  cost=100.06 ratio=1.65 dt=32ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1323ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=956ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=16126ms npert=16
+    light    V3     reach=False cost=inf ratio=inf dt=16474ms npert=19
+    light    Astar  reach=True  cost=100.06 ratio=1.65 dt=200ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=353ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=359ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=7212ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=6940ms npert=30
+    medium   Astar  reach=True  cost=100.06 ratio=1.65 dt=19ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=345ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=355ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=11332ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=15078ms npert=66
+    heavy    Astar  reach=True  cost=100.06 ratio=1.65 dt=30ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=1190ms npert=64
+
+[13/25]  cell=seed2024_seed518677876_s2  Node_5888 -> Node_8002
+  dijkstra_ref=72.27
+    static   V1     reach=False cost=inf ratio=inf dt=1203ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=19030ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=20341ms npert=0
+    static   Astar  reach=True  cost=93.73 ratio=1.30 dt=18ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1804ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=553ms npert=10
+    light    V2     reach=False cost=inf ratio=inf dt=24753ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=7674ms npert=19
+    light    Astar  reach=True  cost=93.73 ratio=1.30 dt=13ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=370ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=122ms npert=11
+    medium   V2     reach=False cost=inf ratio=inf dt=7836ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=11271ms npert=33
+    medium   Astar  reach=True  cost=93.73 ratio=1.30 dt=13ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=571ms npert=33
+    heavy    V1     reach=True  cost=14847.12 ratio=205.45 dt=434ms npert=52
+    heavy    V2     reach=False cost=inf ratio=inf dt=11165ms npert=34
+    heavy    V3     reach=False cost=inf ratio=inf dt=17301ms npert=56
+    heavy    Astar  reach=True  cost=93.73 ratio=1.30 dt=17ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=1071ms npert=66
+
+[14/25]  cell=seed2024_seed518677876_s3  Node_2781 -> Node_7210
+  dijkstra_ref=41.58
+    static   V1     reach=True  cost=17920.81 ratio=430.99 dt=1191ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=16661ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=22430ms npert=0
+    static   Astar  reach=True  cost=96.53 ratio=2.32 dt=195ms npert=0
+    static   Cold   reach=True  cost=18095.92 ratio=435.20 dt=1811ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=1544ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=35411ms npert=19
+    light    V3     reach=True  cost=8292.23 ratio=199.43 dt=12093ms npert=8
+    light    Astar  reach=True  cost=96.53 ratio=2.32 dt=40ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=877ms npert=19
+    medium   V1     reach=True  cost=18695.81 ratio=449.63 dt=857ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=9525ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=7743ms npert=33
+    medium   Astar  reach=True  cost=96.53 ratio=2.32 dt=38ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=376ms npert=32
+    heavy    V1     reach=True  cost=12599.72 ratio=303.02 dt=306ms npert=45
+    heavy    V2     reach=False cost=inf ratio=inf dt=13427ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=19247ms npert=66
+    heavy    Astar  reach=True  cost=96.53 ratio=2.32 dt=53ms npert=0
+    heavy    Cold   reach=True  cost=15215.95 ratio=365.94 dt=966ms npert=55
+
+[15/25]  cell=seed2024_seed518677876_s4  Node_8339 -> Node_882
+  dijkstra_ref=75.25
+    static   V1     reach=False cost=inf ratio=inf dt=1517ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=17824ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=20886ms npert=0
+    static   Astar  reach=True  cost=94.53 ratio=1.26 dt=24ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1582ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=1672ms npert=17
+    light    V2     reach=False cost=inf ratio=inf dt=34485ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=24395ms npert=19
+    light    Astar  reach=True  cost=94.53 ratio=1.26 dt=20ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=340ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=257ms npert=24
+    medium   V2     reach=False cost=inf ratio=inf dt=7185ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=7553ms npert=33
+    medium   Astar  reach=True  cost=94.53 ratio=1.26 dt=21ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=361ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=889ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=30202ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=20722ms npert=66
+    heavy    Astar  reach=True  cost=94.53 ratio=1.26 dt=20ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=1945ms npert=66
+
+[16/25]  cell=seed7_seed2029167941_s0  Node_2549 -> Node_9905
+  dijkstra_ref=56.21
+    static   V1     reach=True  cost=11929.63 ratio=212.24 dt=1142ms npert=0
+    static   V2     reach=True  cost=3437.33 ratio=61.15 dt=6653ms npert=0
+    static   V3     reach=True  cost=5104.77 ratio=90.82 dt=10186ms npert=0
+    static   Astar  reach=True  cost=100.87 ratio=1.79 dt=17ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=870ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=1745ms npert=19
+    light    V2     reach=True  cost=3437.33 ratio=61.15 dt=6434ms npert=3
+    light    V3     reach=False cost=inf ratio=inf dt=37140ms npert=19
+    light    Astar  reach=True  cost=100.87 ratio=1.79 dt=19ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=1032ms npert=9
+    medium   V1     reach=True  cost=17037.50 ratio=303.12 dt=1472ms npert=30
+    medium   V2     reach=True  cost=3437.33 ratio=61.15 dt=3095ms npert=6
+    medium   V3     reach=True  cost=11538.28 ratio=205.28 dt=12770ms npert=21
+    medium   Astar  reach=True  cost=100.87 ratio=1.79 dt=15ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=209ms npert=11
+    heavy    V1     reach=True  cost=17129.37 ratio=304.75 dt=563ms npert=60
+    heavy    V2     reach=True  cost=3515.48 ratio=62.54 dt=1915ms npert=12
+    heavy    V3     reach=True  cost=5660.12 ratio=100.70 dt=3195ms npert=19
+    heavy    Astar  reach=True  cost=100.87 ratio=1.79 dt=16ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=413ms npert=44
+
+[17/25]  cell=seed7_seed2029167941_s1  Node_1603 -> Node_8575
+  dijkstra_ref=85.26
+    static   V1     reach=True  cost=6928.83 ratio=81.27 dt=499ms npert=0
+    static   V2     reach=True  cost=2754.97 ratio=32.31 dt=4541ms npert=0
+    static   V3     reach=True  cost=2754.97 ratio=32.31 dt=5195ms npert=0
+    static   Astar  reach=True  cost=100.29 ratio=1.18 dt=33ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1878ms npert=0
+    light    V1     reach=True  cost=12735.66 ratio=149.38 dt=1093ms npert=13
+    light    V2     reach=True  cost=2754.97 ratio=32.31 dt=3877ms npert=2
+    light    V3     reach=True  cost=6302.56 ratio=73.92 dt=10864ms npert=6
+    light    Astar  reach=True  cost=100.29 ratio=1.18 dt=33ms npert=0
+    light    Cold   reach=True  cost=16424.59 ratio=192.64 dt=1568ms npert=17
+    medium   V1     reach=True  cost=9016.70 ratio=105.76 dt=853ms npert=15
+    medium   V2     reach=True  cost=5139.54 ratio=60.28 dt=8396ms npert=8
+    medium   V3     reach=True  cost=1763.89 ratio=20.69 dt=3217ms npert=3
+    medium   Astar  reach=True  cost=100.29 ratio=1.18 dt=32ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=1945ms npert=33
+    heavy    V1     reach=True  cost=7930.86 ratio=93.02 dt=900ms npert=27
+    heavy    V2     reach=True  cost=1034.89 ratio=12.14 dt=2110ms npert=3
+    heavy    V3     reach=False cost=inf ratio=inf dt=32532ms npert=66
+    heavy    Astar  reach=True  cost=100.29 ratio=1.18 dt=31ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=2358ms npert=66
+
+[18/25]  cell=seed7_seed2029167941_s2  Node_2476 -> Node_9933
+  dijkstra_ref=50.00
+    static   V1     reach=False cost=inf ratio=inf dt=1778ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=24469ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=18901ms npert=0
+    static   Astar  reach=True  cost=75.30 ratio=1.51 dt=15ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=1454ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=1123ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=6690ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=8498ms npert=19
+    light    Astar  reach=True  cost=75.30 ratio=1.51 dt=14ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=339ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=352ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=5756ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=5701ms npert=33
+    medium   Astar  reach=True  cost=75.30 ratio=1.51 dt=13ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=365ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=359ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=5284ms npert=66
+    heavy    V3     reach=True  cost=9447.73 ratio=188.97 dt=2783ms npert=33
+    heavy    Astar  reach=True  cost=75.30 ratio=1.51 dt=12ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=342ms npert=62
+
+[19/25]  cell=seed7_seed2029167941_s3  Node_1925 -> Node_9691
+  dijkstra_ref=45.31
+    static   V1     reach=True  cost=8406.73 ratio=185.53 dt=139ms npert=0
+    static   V2     reach=True  cost=7347.57 ratio=162.16 dt=1519ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=4084ms npert=0
+    static   Astar  reach=True  cost=74.62 ratio=1.65 dt=10ms npert=0
+    static   Cold   reach=True  cost=4838.45 ratio=106.78 dt=67ms npert=0
+    light    V1     reach=True  cost=5726.94 ratio=126.39 dt=89ms npert=5
+    light    V2     reach=True  cost=6668.84 ratio=147.18 dt=1376ms npert=7
+    light    V3     reach=True  cost=17026.71 ratio=375.77 dt=3589ms npert=18
+    light    Astar  reach=True  cost=74.62 ratio=1.65 dt=8ms npert=0
+    light    Cold   reach=True  cost=4838.45 ratio=106.78 dt=100ms npert=5
+    medium   V1     reach=True  cost=17052.95 ratio=376.35 dt=314ms npert=29
+    medium   V2     reach=True  cost=9553.39 ratio=210.84 dt=2851ms npert=18
+    medium   V3     reach=True  cost=9787.94 ratio=216.01 dt=3077ms npert=17
+    medium   Astar  reach=True  cost=74.62 ratio=1.65 dt=8ms npert=0
+    medium   Cold   reach=True  cost=8178.87 ratio=180.50 dt=155ms npert=15
+    heavy    V1     reach=True  cost=7397.44 ratio=163.26 dt=135ms npert=25
+    heavy    V2     reach=False cost=inf ratio=inf dt=5292ms npert=66
+    heavy    V3     reach=True  cost=15126.36 ratio=333.83 dt=4784ms npert=55
+    heavy    Astar  reach=True  cost=74.62 ratio=1.65 dt=7ms npert=0
+    heavy    Cold   reach=True  cost=8330.55 ratio=183.85 dt=164ms npert=30
+
+[20/25]  cell=seed7_seed2029167941_s4  Node_8804 -> Node_1863
+  dijkstra_ref=64.36
+    static   V1     reach=True  cost=6957.46 ratio=108.10 dt=113ms npert=0
+    static   V2     reach=True  cost=5359.30 ratio=83.27 dt=1625ms npert=0
+    static   V3     reach=True  cost=5359.30 ratio=83.27 dt=1716ms npert=0
+    static   Astar  reach=True  cost=64.36 ratio=1.00 dt=3ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=356ms npert=0
+    light    V1     reach=True  cost=9636.30 ratio=149.72 dt=171ms npert=9
+    light    V2     reach=True  cost=5359.30 ratio=83.27 dt=1528ms npert=5
+    light    V3     reach=True  cost=4539.71 ratio=70.54 dt=1315ms npert=4
+    light    Astar  reach=True  cost=64.36 ratio=1.00 dt=3ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=344ms npert=19
+    medium   V1     reach=True  cost=15303.37 ratio=237.78 dt=267ms npert=26
+    medium   V2     reach=True  cost=5461.19 ratio=84.85 dt=1468ms npert=9
+    medium   V3     reach=True  cost=8461.94 ratio=131.48 dt=2423ms npert=14
+    medium   Astar  reach=True  cost=64.36 ratio=1.00 dt=3ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=347ms npert=33
+    heavy    V1     reach=True  cost=9421.04 ratio=146.38 dt=177ms npert=32
+    heavy    V2     reach=False cost=inf ratio=inf dt=717ms npert=9
+    heavy    V3     reach=True  cost=17866.43 ratio=277.60 dt=5273ms npert=63
+    heavy    Astar  reach=True  cost=64.36 ratio=1.00 dt=3ms npert=0
+    heavy    Cold   reach=True  cost=13680.01 ratio=212.55 dt=252ms npert=47
+
+[21/25]  cell=seed314159_seed1830621171_s0  Node_1222 -> Node_7894
+  dijkstra_ref=65.39
+    static   V1     reach=False cost=inf ratio=inf dt=348ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=599ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=173ms npert=0
+    static   Astar  reach=True  cost=68.30 ratio=1.04 dt=11ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=338ms npert=0
+    light    V1     reach=True  cost=15339.80 ratio=234.59 dt=278ms npert=16
+    light    V2     reach=False cost=inf ratio=inf dt=495ms npert=1
+    light    V3     reach=False cost=inf ratio=inf dt=184ms npert=0
+    light    Astar  reach=True  cost=68.30 ratio=1.04 dt=11ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=346ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=154ms npert=15
+    medium   V2     reach=False cost=inf ratio=inf dt=540ms npert=3
+    medium   V3     reach=False cost=inf ratio=inf dt=177ms npert=1
+    medium   Astar  reach=True  cost=68.30 ratio=1.04 dt=13ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=358ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=359ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=572ms npert=7
+    heavy    V3     reach=False cost=inf ratio=inf dt=182ms npert=2
+    heavy    Astar  reach=True  cost=68.30 ratio=1.04 dt=12ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=356ms npert=66
+
+[22/25]  cell=seed314159_seed1830621171_s1  Node_5210 -> Node_9988
+  dijkstra_ref=72.39
+    static   V1     reach=True  cost=3557.03 ratio=49.14 dt=60ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=7000ms npert=0
+    static   V3     reach=True  cost=6161.26 ratio=85.12 dt=2276ms npert=0
+    static   Astar  reach=True  cost=72.39 ratio=1.00 dt=14ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=339ms npert=0
+    light    V1     reach=True  cost=11381.77 ratio=157.24 dt=207ms npert=11
+    light    V2     reach=False cost=inf ratio=inf dt=3698ms npert=10
+    light    V3     reach=True  cost=6437.59 ratio=88.93 dt=2349ms npert=6
+    light    Astar  reach=True  cost=72.39 ratio=1.00 dt=16ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=340ms npert=19
+    medium   V1     reach=True  cost=5746.78 ratio=79.39 dt=102ms npert=9
+    medium   V2     reach=True  cost=5776.05 ratio=79.80 dt=2041ms npert=9
+    medium   V3     reach=True  cost=5448.65 ratio=75.27 dt=1829ms npert=9
+    medium   Astar  reach=True  cost=72.39 ratio=1.00 dt=16ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=348ms npert=33
+    heavy    V1     reach=True  cost=13209.42 ratio=182.49 dt=240ms npert=45
+    heavy    V2     reach=True  cost=16312.86 ratio=225.36 dt=4530ms npert=57
+    heavy    V3     reach=True  cost=6801.02 ratio=93.95 dt=1803ms npert=22
+    heavy    Astar  reach=True  cost=72.39 ratio=1.00 dt=19ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=367ms npert=66
+
+[23/25]  cell=seed314159_seed1830621171_s2  Node_581 -> Node_4507
+  dijkstra_ref=52.58
+    static   V1     reach=False cost=inf ratio=inf dt=342ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=4730ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=5070ms npert=0
+    static   Astar  reach=True  cost=52.58 ratio=1.00 dt=5ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=328ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=334ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=3573ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=3709ms npert=19
+    light    Astar  reach=True  cost=52.58 ratio=1.00 dt=7ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=350ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=354ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=5155ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=5405ms npert=33
+    medium   Astar  reach=True  cost=52.58 ratio=1.00 dt=6ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=347ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=265ms npert=50
+    heavy    V2     reach=False cost=inf ratio=inf dt=6788ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=7233ms npert=66
+    heavy    Astar  reach=True  cost=52.58 ratio=1.00 dt=4ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=346ms npert=66
+
+[24/25]  cell=seed314159_seed1830621171_s3  Node_433 -> Node_8666
+  dijkstra_ref=42.92
+    static   V1     reach=True  cost=17350.85 ratio=404.28 dt=303ms npert=0
+    static   V2     reach=True  cost=18020.77 ratio=419.88 dt=3441ms npert=0
+    static   V3     reach=True  cost=11607.53 ratio=270.46 dt=3172ms npert=0
+    static   Astar  reach=True  cost=72.39 ratio=1.69 dt=3ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=348ms npert=0
+    light    V1     reach=True  cost=17558.97 ratio=409.12 dt=307ms npert=18
+    light    V2     reach=True  cost=18848.03 ratio=439.16 dt=4781ms npert=19
+    light    V3     reach=False cost=inf ratio=inf dt=5196ms npert=19
+    light    Astar  reach=True  cost=72.39 ratio=1.69 dt=2ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=326ms npert=19
+    medium   V1     reach=True  cost=17559.37 ratio=409.13 dt=322ms npert=31
+    medium   V2     reach=True  cost=11289.76 ratio=263.05 dt=3569ms npert=19
+    medium   V3     reach=True  cost=17265.83 ratio=402.29 dt=6419ms npert=29
+    medium   Astar  reach=True  cost=72.39 ratio=1.69 dt=2ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=338ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=296ms npert=57
+    heavy    V2     reach=True  cost=8310.60 ratio=193.64 dt=2973ms npert=28
+    heavy    V3     reach=True  cost=14827.14 ratio=345.47 dt=4607ms npert=51
+    heavy    Astar  reach=True  cost=72.39 ratio=1.69 dt=2ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=357ms npert=66
+
+[25/25]  cell=seed314159_seed1830621171_s4  Node_2002 -> Node_9162
+  dijkstra_ref=59.29
+    static   V1     reach=False cost=inf ratio=inf dt=123ms npert=0
+    static   V2     reach=False cost=inf ratio=inf dt=2144ms npert=0
+    static   V3     reach=False cost=inf ratio=inf dt=2365ms npert=0
+    static   Astar  reach=True  cost=86.48 ratio=1.46 dt=20ms npert=0
+    static   Cold   reach=False cost=inf ratio=inf dt=335ms npert=0
+    light    V1     reach=False cost=inf ratio=inf dt=356ms npert=19
+    light    V2     reach=False cost=inf ratio=inf dt=2156ms npert=8
+    light    V3     reach=False cost=inf ratio=inf dt=5481ms npert=19
+    light    Astar  reach=True  cost=86.48 ratio=1.46 dt=21ms npert=0
+    light    Cold   reach=False cost=inf ratio=inf dt=335ms npert=19
+    medium   V1     reach=False cost=inf ratio=inf dt=346ms npert=33
+    medium   V2     reach=False cost=inf ratio=inf dt=5018ms npert=33
+    medium   V3     reach=False cost=inf ratio=inf dt=3304ms npert=21
+    medium   Astar  reach=True  cost=86.48 ratio=1.46 dt=18ms npert=0
+    medium   Cold   reach=False cost=inf ratio=inf dt=342ms npert=33
+    heavy    V1     reach=False cost=inf ratio=inf dt=354ms npert=66
+    heavy    V2     reach=False cost=inf ratio=inf dt=5007ms npert=66
+    heavy    V3     reach=False cost=inf ratio=inf dt=4329ms npert=44
+    heavy    Astar  reach=True  cost=86.48 ratio=1.46 dt=16ms npert=0
+    heavy    Cold   reach=False cost=inf ratio=inf dt=347ms npert=66
+
+Benchmark complete: 500 records in 4879s
+
+Task 1 complete: 500 records saved to runs\unified_benchmark_100x100.json
+
+Task 2: computing aggregates …
+Task 2 complete: aggregates saved to runs\unified_benchmark_100x100_aggregate.json
+
+Task 3: writing Pareto CSV …
+Pareto CSV saved to runs\unified_pareto_100x100.csv
+Task 3 complete: runs\unified_pareto_100x100.csv
+
+========================================================================
+FINAL REPORT
+========================================================================
+
+1. SANITY CHECK
+   SANITY OK: current codebase reproduces V1 within ±10% (delta=0.00%), the inference-rule comparison is methodologically sound.
+
+2. HEADLINE TABLE (25 cells each)
+  Regime   Cond   Reach  Cost(reach)  Cost/Dij  Dec(ms)  Survival
+  ---------------------------------------------------------------
+  static   V1     11/25       8934.07    168.67    547.6      0.00
+  static   V2     10/25       7387.55    132.16   7436.2      0.00
+  static   V3     12/25       8096.60    127.78   7701.8      0.00
+  static   Astar  24/25         83.69      1.36     23.2      0.00
+  static   Cold    2/25      11467.19    270.99    770.2      0.00
+  light    V1     11/25      10185.33    165.32    603.3     14.72
+  light    V2      8/25       6737.16    125.12   9601.5     13.04
+  light    V3     11/25       7721.24    130.10   8365.1     13.12
+  light    Astar  24/25         83.69      1.36     27.8      0.00
+  light    Cold    3/25      12821.41    191.06    536.0     17.92
+  medium   V1     11/25      11304.45    208.80    467.7     24.76
+  medium   V2     10/25       7321.09    123.48   6335.8     23.32
+  medium   V3     10/25       7873.98    138.86   5422.0     22.80
+  medium   Astar  24/25         83.69      1.36     23.1      0.00
+  medium   Cold    2/25      13077.74    233.30    431.1     31.28
+  heavy    V1     13/25       9957.39    161.70    340.0     47.12
+  heavy    V2      9/25       6333.44    101.16   5943.8     42.44
+  heavy    V3     11/25      10858.48    190.21   8453.6     48.88
+  heavy    Astar  24/25         83.69      1.36     16.2      0.00
+  heavy    Cold    3/25      12408.84    254.11    681.8     60.56
+
+3. WINNER SUMMARY
+  Regime   BestReach  BestCost   BestLat    BestSurv  
+  --------------------------------------------------
+  static   Astar      Astar      Astar      n/a       
+  light    Astar      Astar      Astar      Cold      
+  medium   Astar      Astar      Astar      Cold      
+  heavy    Astar      Astar      Astar      Cold      
+
+4. PAIRED STATS (medium regime, 25 cells)
+  V3 cost vs V1 cost   : t=-2.356  p=0.0429
+  V3 cost vs V2 cost   : t=0.927  p=0.3811
+  V3 cost vs Astar cost: t=5.654  p=0.0005
+  V3 vs V1 reach McNemar p=1.0000
+
+5. V3 LAMBDA TREND
+  static  : 0.3649
+  light   : 0.3657
+  medium  : 0.3654
+  heavy   : 0.3655
+
+  V3 lambda trend is not strictly monotone-decreasing across regimes; adaptive blending does not fully self-attenuate as predicted.
+
+6. OUTPUT FILES
+  OK  runs\unified_benchmark_100x100.json
+  OK  runs\unified_benchmark_100x100_aggregate.json
+  OK  runs\unified_pareto_100x100.csv
+  OK  runs\unified_benchmark_sanity.json
+
+7. WALL-CLOCK SUMMARY
+  Total benchmark time: 1h 21m 18s
+
+========================================================================

@@ -1,0 +1,179 @@
+
+Phase 3 — Multi-seed x Multi-scenario Sweep
+Seeds: [42, 1337, 2024, 7, 314159]  Scenarios/seed: 5
+Total cells: 25  k_threshold=3.0
+
+  [ 1/25] seed=42 Node_537->Node_54 (dist=20.6)
+         [warm: pre-seeding...]
+         [warm: done in 2173s, evaluating...]
+         [cold: training...]
+         [cold: done in 438s]
+         warm=297  cold=529  warm<cold  (2612s)
+  [ 2/25] seed=42 Node_476->Node_449 (dist=23.1)
+         [warm: pre-seeding...]
+         [warm: done in 2507s, evaluating...]
+         [cold: training...]
+         [cold: done in 749s]
+         warm=206  cold=inf  warm<cold  (3257s)
+  [ 3/25] seed=42 Node_81->Node_525 (dist=25.5)
+         [warm: pre-seeding...]
+         [warm: done in 2127s, evaluating...]
+         [cold: training...]
+         [cold: done in 637s]
+         warm=332  cold=inf  warm<cold  (2764s)
+  [ 4/25] seed=42 Node_274->Node_101 (dist=23.8)
+         [warm: pre-seeding...]
+         [warm: done in 1379s, evaluating...]
+         [cold: training...]
+         [cold: done in 154s]
+         warm=23  cold=722  warm<cold  (1534s)
+  [ 5/25] seed=42 Node_427->Node_398 (dist=21.1)
+         [warm: pre-seeding...]
+         [warm: done in 2148s, evaluating...]
+         [cold: training...]
+         [cold: done in 533s]
+         warm=345  cold=inf  warm<cold  (2681s)
+  [ 6/25] seed=1337 Node_576->Node_245 (dist=23.6)
+         [warm: pre-seeding...]
+         [warm: done in 1354s, evaluating...]
+         [cold: training...]
+         [cold: done in 141s]
+         warm=698  cold=1532  warm<cold  (1494s)
+  [ 7/25] seed=1337 Node_562->Node_150 (dist=21.4)
+         [warm: pre-seeding...]
+         [warm: done in 1735s, evaluating...]
+         [cold: training...]
+         [cold: done in 149s]
+         warm=44  cold=44  COLD<warm  (1884s)
+  [ 8/25] seed=1337 Node_41->Node_451 (dist=22.7)
+         [warm: pre-seeding...]
+         [warm: done in 1539s, evaluating...]
+         [cold: training...]
+         [cold: done in 190s]
+         warm=664  cold=364  COLD<warm  (1730s)
+  [ 9/25] seed=1337 Node_482->Node_250 (dist=20.6)
+         [warm: pre-seeding...]
+         [warm: done in 1303s, evaluating...]
+         [cold: training...]
+         [cold: done in 148s]
+         warm=324  cold=2590  warm<cold  (1450s)
+  [10/25] seed=1337 Node_177->Node_599 (dist=27.2)
+         [warm: pre-seeding...]
+         [warm: done in 1694s, evaluating...]
+         [cold: training...]
+         [cold: done in 154s]
+         warm=71  cold=inf  warm<cold  (1848s)
+  [11/25] seed=2024 Node_423->Node_58 (dist=20.5)
+         [warm: pre-seeding...]
+         [warm: done in 1728s, evaluating...]
+         [cold: training...]
+         [cold: done in 155s]
+         warm=54  cold=inf  warm<cold  (1883s)
+  [12/25] seed=2024 Node_623->Node_50 (dist=23.1)
+         [warm: pre-seeding...]
+         [warm: done in 556s, evaluating...]
+         [cold: training...]
+         [cold: done in 151s]
+         warm=inf  cold=inf  COLD<warm  (707s)
+  [13/25] seed=2024 Node_50->Node_104 (dist=21.2)
+         [warm: pre-seeding...]
+         [warm: done in 1023s, evaluating...]
+         [cold: training...]
+         [cold: done in 154s]
+         warm=634  cold=2157  warm<cold  (1176s)
+  [14/25] seed=2024 Node_174->Node_451 (dist=25.9)
+         [warm: pre-seeding...]
+         [warm: done in 668s, evaluating...]
+         [cold: training...]
+         [cold: done in 148s]
+         warm=27  cold=27  COLD<warm  (815s)
+  [15/25] seed=2024 Node_562->Node_123 (dist=21.1)
+         [warm: pre-seeding...]
+         [warm: done in 1120s, evaluating...]
+         [cold: training...]
+         [cold: done in 155s]
+         warm=309  cold=585  warm<cold  (1276s)
+  [16/25] seed=7 Node_160->Node_620 (dist=20.6)
+         [warm: pre-seeding...]
+         [warm: done in 1980s, evaluating...]
+         [cold: training...]
+         [cold: done in 146s]
+         warm=377  cold=inf  warm<cold  (2126s)
+  [17/25] seed=7 Node_155->Node_621 (dist=24.1)
+         [warm: pre-seeding...]
+         [warm: done in 2054s, evaluating...]
+         [cold: training...]
+         [cold: done in 158s]
+         warm=43  cold=542  warm<cold  (2212s)
+  [18/25] seed=7 Node_121->Node_606 (dist=25.0)
+         [warm: pre-seeding...]
+         [warm: done in 1982s, evaluating...]
+         [cold: training...]
+         [cold: done in 143s]
+         warm=220  cold=inf  warm<cold  (2125s)
+  [19/25] seed=7 Node_168->Node_604 (dist=22.8)
+         [warm: pre-seeding...]
+         [warm: done in 1639s, evaluating...]
+         [cold: training...]
+         [cold: done in 155s]
+         warm=57  cold=inf  warm<cold  (1794s)
+  [20/25] seed=7 Node_551->Node_117 (dist=24.1)
+         [warm: pre-seeding...]
+         [warm: done in 1394s, evaluating...]
+         [cold: training...]
+         [cold: done in 157s]
+         warm=137  cold=inf  warm<cold  (1551s)
+  [21/25] seed=314159 Node_77->Node_494 (dist=23.3)
+         [warm: pre-seeding...]
+         [warm: done in 1013s, evaluating...]
+         [cold: training...]
+         [cold: done in 150s]
+         warm=195  cold=2706  warm<cold  (1164s)
+  [22/25] seed=314159 Node_326->Node_625 (dist=26.4)
+         [warm: pre-seeding...]
+         [warm: done in 1745s, evaluating...]
+         [cold: training...]
+         [cold: done in 137s]
+         warm=86  cold=1572  warm<cold  (1883s)
+  [23/25] seed=314159 Node_205->Node_549 (dist=23.0)
+         [warm: pre-seeding...]
+         [warm: done in 1335s, evaluating...]
+         [cold: training...]
+         [cold: done in 154s]
+         warm=52  cold=inf  warm<cold  (1489s)
+  [24/25] seed=314159 Node_399->Node_401 (dist=23.0)
+         [warm: pre-seeding...]
+         [warm: done in 1381s, evaluating...]
+         [cold: training...]
+         [cold: done in 152s]
+         warm=55  cold=inf  warm<cold  (1533s)
+  [25/25] seed=314159 Node_551->Node_623 (dist=22.1)
+         [warm: pre-seeding...]
+         [warm: done in 1580s, evaluating...]
+         [cold: training...]
+         [cold: done in 156s]
+         warm=244  cold=590  warm<cold  (1737s)
+
+Sweep complete in 745.5 min
+
+=================================================================
+  MULTI-SEED x MULTI-SCENARIO SWEEP — AGGREGATE RESULTS
+=================================================================
+  Cells: 25  (5 seeds x 5 scenarios)
+  Training config: 25x25 grid, 5 iters x 100 eps, expert_ratio=0.4
+-----------------------------------------------------------------
+  Metric                                         Warm       Cold  p-val
+  ---------------------------------------- ---------- ----------  ------
+  Composite cost (mean+/-std)                   229+-205      1074+-932  0.0001
+  Reasonable-reach rate (k=3)                  44.00%       8.00%
+  Inference latency ms (mean+/-std)           11.5+-18.9     52.8+-41.3  0.0000
+  Win rate (warm < cold)                       84.00%
+-----------------------------------------------------------------
+
+  Gates:
+    M1  win_rate >= 0.80:             84.00%  PASS
+    M2  mean warm/dijkstra <= 5.0:    4.24  PASS
+    M3  paired t-test p < 0.01:       0.0001  PASS
+=================================================================
+
+  Results saved to runs_rerun\sweep_phase3_final.json

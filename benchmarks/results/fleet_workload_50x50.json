@@ -1,0 +1,72 @@
+[
+  {
+    "cycle": 0,
+    "K": 200,
+    "T": 5,
+    "encode_ms": 1.41,
+    "infer_ms": 123.744,
+    "total_ms": 125.154,
+    "encode_per_vehicle_ms": 0.007,
+    "infer_per_vehicle_ms": 0.6187,
+    "total_per_vehicle_ms": 0.6258,
+    "vehicles_per_sec": 1598.0,
+    "reach_rate": 0.72,
+    "median_cost_ratio": 16.582
+  },
+  {
+    "cycle": 1,
+    "K": 200,
+    "T": 5,
+    "encode_ms": 1.43,
+    "infer_ms": 124.899,
+    "total_ms": 126.329,
+    "encode_per_vehicle_ms": 0.0072,
+    "infer_per_vehicle_ms": 0.6245,
+    "total_per_vehicle_ms": 0.6316,
+    "vehicles_per_sec": 1583.2,
+    "reach_rate": 0.72,
+    "median_cost_ratio": 22.388
+  },
+  {
+    "cycle": 2,
+    "K": 200,
+    "T": 5,
+    "encode_ms": 1.479,
+    "infer_ms": 122.161,
+    "total_ms": 123.64,
+    "encode_per_vehicle_ms": 0.0074,
+    "infer_per_vehicle_ms": 0.6108,
+    "total_per_vehicle_ms": 0.6182,
+    "vehicles_per_sec": 1617.6,
+    "reach_rate": 0.7,
+    "median_cost_ratio": 35.025
+  },
+  {
+    "cycle": 3,
+    "K": 200,
+    "T": 5,
+    "encode_ms": 1.439,
+    "infer_ms": 119.764,
+    "total_ms": 121.203,
+    "encode_per_vehicle_ms": 0.0072,
+    "infer_per_vehicle_ms": 0.5988,
+    "total_per_vehicle_ms": 0.606,
+    "vehicles_per_sec": 1650.1,
+    "reach_rate": 0.64,
+    "median_cost_ratio": 21.114
+  },
+  {
+    "cycle": 4,
+    "K": 200,
+    "T": 5,
+    "encode_ms": 1.369,
+    "infer_ms": 130.783,
+    "total_ms": 132.152,
+    "encode_per_vehicle_ms": 0.0068,
+    "infer_per_vehicle_ms": 0.6539,
+    "total_per_vehicle_ms": 0.6608,
+    "vehicles_per_sec": 1513.4,
+    "reach_rate": 0.72,
+    "median_cost_ratio": 19.707
+  }
+]

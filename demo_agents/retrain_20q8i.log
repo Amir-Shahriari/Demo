@@ -1,0 +1,17 @@
+Device: cuda:0
+GPU:    NVIDIA GeForce RTX 5080
+n_iterations overridden to 8
+
+  [25x25 s1] Node_476 -> Node_449  (grid_seed=191664964)
+     [warm] multi-query: 20 queries (Node_476->Node_449 + 19 sampled)
+     [warm] oracle pool: ['ClassicalAStar', 'quantum_inspired_stochastic', 'faithful_qaoa']
+     [warm] training ...
+     [warm] QAOA demos contributed: 232
+     [warm] done in 36866s  reached=True  ratio=2.19x
+     [cold] training (no oracles) ...
+     [cold] done in 156s  reached=False
+     manifest updated: demo_agents\manifest.json
+
+All done. Launch demo with:
+  uv run streamlit run demo/demo_app.py
+

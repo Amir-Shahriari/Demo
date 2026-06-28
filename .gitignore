@@ -1,0 +1,16 @@
+.venv/
+runs/
+data/
+__pycache__/
+*.pyc
+*.pyo
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+report/figures/
+report/results.md
+*.egg-info/
+dist/
+.env
+MAIN_BUILD_PROMPT_V2.md
+docs/

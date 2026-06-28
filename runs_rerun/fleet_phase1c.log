@@ -1,0 +1,14 @@
+Device: cuda:0
+GPU:    NVIDIA GeForce RTX 5080
+
+-------------------------------------------------------
+  Grid:        100x100  (10000 nodes)
+  Queries:     998  (repeats=5)
+  A* total:    52.704 s   per-query: 52.810 ms
+  GNN total:   0.200 s   per-query: 0.2007 +/- 0.0284 ms
+  Throughput:  263.1x  (A*/GNN)
+  G5 (GNN/A*): 0.00380  PASS (<=0.02)
+  GPU2 (fleet-mode):     200.3 ms  (gate: test_batch_infer, max_steps=150)
+  GPU3 (>=50x speedup):  263.1x  PASS
+-------------------------------------------------------
+  Results saved to runs\fleet_1780669214_seed42\fleet_results.json

@@ -1,0 +1,26 @@
+Cells: 25  unreachable (excluded from rates): [(2024, 'seed518677876_s1')]
+--skip-if-checkpoint: ignoring JSON checkpoint; using agent.pt filesystem presence instead.
+  --filter-seed 42: 50 -> 10 cells
+  --skip-if-checkpoint: skipping 1 cells with existing agent.pt:
+    quantum_only   seed=42  seed191664964_s1
+Training 9 remaining (cell, arm) runs
+  [  1/9] classical_only seed=42 Node_537->Node_54
+          cost=550 strict=True  (156s)
+  [  2/9] classical_only seed=42 Node_476->Node_449
+          cost=116 strict=True  (154s)
+  [  3/9] classical_only seed=42 Node_81->Node_525
+          cost=267 strict=True  (150s)
+  [  4/9] classical_only seed=42 Node_274->Node_101
+          cost=23 strict=True  (149s)
+  [  5/9] classical_only seed=42 Node_427->Node_398
+          cost=1208 strict=True  (152s)
+  [  6/9] quantum_only   seed=42 Node_537->Node_54
+          cost=358 strict=True  (1421s)
+  [  7/9] quantum_only   seed=42 Node_81->Node_525
+          cost=639 strict=True  (1080s)
+  [  8/9] quantum_only   seed=42 Node_274->Node_101
+          cost=23 strict=True  (875s)
+  [  9/9] quantum_only   seed=42 Node_427->Node_398
+          cost=679 strict=True  (1349s)
+
+--train-only: skipping diversity recompute, sanity check, join, aggregate.

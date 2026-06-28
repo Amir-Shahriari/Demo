@@ -1,0 +1,48 @@
+V3 Long-Train Library Builder — 15 cells in subset JSON
+Agents dir : runs\agents_v1_long
+Output dir : runs\libraries_long
+
+Cell 00 | seed=42 scen=seed191664964_s1 — [skipped: 4x failed]
+
+Skipping cell 01 — library already exists: runs\libraries_long\cell01_seed1337_scenseed1173222464_s0.pt
+
+Skipping cell 02 — library already exists: runs\libraries_long\cell02_seed2024_scenseed518677876_s1.pt
+
+Skipping cell 03 — library already exists: runs\libraries_long\cell03_seed7_scenseed2029167941_s2.pt
+
+Skipping cell 04 — library already exists: runs\libraries_long\cell04_seed314159_scenseed1830621171_s0.pt
+
+Skipping cell 05 — library already exists: runs\libraries_long\cell05_seed42_scenseed191664964_s0.pt
+
+Skipping cell 06 — library already exists: runs\libraries_long\cell06_seed42_scenseed191664964_s2.pt
+
+Cell 07 | seed=42 scen=seed191664964_s3 — [skipped: 4x failed]
+
+Skipping cell 08 — library already exists: runs\libraries_long\cell08_seed1337_scenseed1173222464_s1.pt
+
+Cell 09 | seed=1337 scen=seed1173222464_s2 — [skipped: 4x failed]
+
+Cell 10 | seed=2024 scen=seed518677876_s2 — [skipped: 4x failed]
+
+Skipping cell 11 — library already exists: runs\libraries_long\cell11_seed2024_scenseed518677876_s4.pt
+
+Skipping cell 12 — library already exists: runs\libraries_long\cell12_seed7_scenseed2029167941_s3.pt
+
+Cell 13 | seed=7 scen=seed2029167941_s4 — [skipped: 4x failed]
+
+Skipping cell 14 — library already exists: runs\libraries_long\cell14_seed314159_scenseed1830621171_s2.pt
+
+============================================================
+Done.  Wall-clock: 0.0s  (0.0 min)
+Skipped (4x failed): 5
+Libraries built/found: 10
+  runs\libraries_long\cell01_seed1337_scenseed1173222464_s0.pt
+  runs\libraries_long\cell02_seed2024_scenseed518677876_s1.pt
+  runs\libraries_long\cell03_seed7_scenseed2029167941_s2.pt
+  runs\libraries_long\cell04_seed314159_scenseed1830621171_s0.pt
+  runs\libraries_long\cell05_seed42_scenseed191664964_s0.pt
+  runs\libraries_long\cell06_seed42_scenseed191664964_s2.pt
+  runs\libraries_long\cell08_seed1337_scenseed1173222464_s1.pt
+  runs\libraries_long\cell11_seed2024_scenseed518677876_s4.pt
+  runs\libraries_long\cell12_seed7_scenseed2029167941_s3.pt
+  runs\libraries_long\cell14_seed314159_scenseed1830621171_s2.pt

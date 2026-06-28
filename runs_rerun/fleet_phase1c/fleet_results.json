@@ -1,0 +1,11 @@
+{
+  "n_queries": 998,
+  "astar_total_s": 52.70418640000571,
+  "gnn_total_s": 0.2003197000012733,
+  "gnn_total_std_s": 0.02836238136279912,
+  "astar_per_query_ms": 52.80980601202977,
+  "gnn_per_query_ms": 0.200721142285845,
+  "gnn_per_query_std_ms": 0.02841921980240393,
+  "throughput_ratio": 263.1003660632015,
+  "n_repeats": 5
+}

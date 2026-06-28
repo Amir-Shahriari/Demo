@@ -1,0 +1,104 @@
+V3 realtime evaluation: 6 cells × 4 freqs × 3 conditions
+= 72 total runs
+
+
+[Cell 0] outer_seed=42  scen=seed191664964_s0
+  dijkstra_cost=50.32
+  freq=inf cond=A  GOAL  cost= 779.8  ratio=15.497  perturbs=0  lam=n/a  t=0.31s
+  freq=inf cond=B  FAIL  cost=4506.0  ratio=n/a  perturbs=0  lam=n/a  t=2.59s
+  freq=inf cond=C  FAIL  cost=4467.7  ratio=n/a  perturbs=0  lam=0.998  t=2.54s
+  freq= 50 cond=A  GOAL  cost= 779.8  ratio=15.497  perturbs=0  lam=n/a  t=0.13s
+  freq= 50 cond=B  FAIL  cost=4254.9  ratio=n/a  perturbs=5  lam=n/a  t=2.47s
+  freq= 50 cond=C  GOAL  cost=2666.1  ratio=52.982  perturbs=3  lam=0.998  t=1.71s
+  freq= 30 cond=A  GOAL  cost=1769.7  ratio=35.169  perturbs=3  lam=n/a  t=0.20s
+  freq= 30 cond=B  FAIL  cost=5566.6  ratio=n/a  perturbs=11  lam=n/a  t=3.43s
+  freq= 30 cond=C  FAIL  cost=3558.4  ratio=n/a  perturbs=7  lam=0.998  t=2.22s
+  freq= 15 cond=A  GOAL  cost= 919.1  ratio=18.265  perturbs=3  lam=n/a  t=0.14s
+  freq= 15 cond=B  GOAL  cost=6152.9  ratio=122.276  perturbs=25  lam=n/a  t=3.68s
+  freq= 15 cond=C  FAIL  cost=3994.3  ratio=n/a  perturbs=16  lam=0.998  t=2.52s
+
+[Cell 1] outer_seed=42  scen=seed191664964_s1
+  dijkstra_cost=42.71
+  freq=inf cond=A  GOAL  cost= 886.0  ratio=20.744  perturbs=0  lam=n/a  t=0.12s
+  freq=inf cond=B  GOAL  cost=1821.5  ratio=42.650  perturbs=0  lam=n/a  t=1.12s
+  freq=inf cond=C  GOAL  cost=3885.4  ratio=90.973  perturbs=0  lam=0.998  t=2.38s
+  freq= 50 cond=A  GOAL  cost= 886.0  ratio=20.744  perturbs=1  lam=n/a  t=0.14s
+  freq= 50 cond=B  GOAL  cost=1922.9  ratio=45.023  perturbs=2  lam=n/a  t=1.17s
+  freq= 50 cond=C  GOAL  cost=4411.9  ratio=103.300  perturbs=5  lam=0.998  t=2.73s
+  freq= 30 cond=A  GOAL  cost= 886.0  ratio=20.744  perturbs=1  lam=n/a  t=0.13s
+  freq= 30 cond=B  GOAL  cost=2645.3  ratio=61.938  perturbs=5  lam=n/a  t=1.63s
+  freq= 30 cond=C  GOAL  cost=1519.0  ratio=35.566  perturbs=3  lam=0.996  t=0.96s
+  freq= 15 cond=A  GOAL  cost= 822.2  ratio=19.251  perturbs=3  lam=n/a  t=0.27s
+  freq= 15 cond=B  GOAL  cost=1226.1  ratio=28.708  perturbs=4  lam=n/a  t=2.05s
+  freq= 15 cond=C  GOAL  cost=1196.4  ratio=28.012  perturbs=4  lam=0.996  t=2.57s
+
+[Cell 2] outer_seed=7  scen=seed2029167941_s2
+  dijkstra_cost=39.70
+  freq=inf cond=A  GOAL  cost= 609.5  ratio=15.353  perturbs=0  lam=n/a  t=0.15s
+  freq=inf cond=B  GOAL  cost= 135.9  ratio=3.424  perturbs=0  lam=n/a  t=0.29s
+  freq=inf cond=C  GOAL  cost=2417.9  ratio=60.911  perturbs=0  lam=0.998  t=3.23s
+  freq= 50 cond=A  GOAL  cost= 609.5  ratio=15.353  perturbs=0  lam=n/a  t=0.12s
+  freq= 50 cond=B  GOAL  cost= 135.9  ratio=3.424  perturbs=0  lam=n/a  t=0.18s
+  freq= 50 cond=C  GOAL  cost=1144.7  ratio=28.837  perturbs=1  lam=0.998  t=1.24s
+  freq= 30 cond=A  GOAL  cost= 609.5  ratio=15.353  perturbs=1  lam=n/a  t=0.14s
+  freq= 30 cond=B  GOAL  cost= 135.9  ratio=3.424  perturbs=0  lam=n/a  t=0.17s
+  freq= 30 cond=C  GOAL  cost=4914.4  ratio=123.801  perturbs=10  lam=0.998  t=9.08s
+  freq= 15 cond=A  GOAL  cost= 528.8  ratio=13.320  perturbs=1  lam=n/a  t=0.17s
+  freq= 15 cond=B  GOAL  cost= 135.9  ratio=3.424  perturbs=0  lam=n/a  t=0.28s
+  freq= 15 cond=C  FAIL  cost=4869.0  ratio=n/a  perturbs=21  lam=0.998  t=4.29s
+
+[Cell 3] outer_seed=314159  scen=seed1830621171_s4
+  dijkstra_cost=51.88
+  freq=inf cond=A  GOAL  cost=  72.6  ratio=1.400  perturbs=0  lam=n/a  t=0.10s
+  freq=inf cond=B  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=n/a  t=0.18s
+  freq=inf cond=C  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=0.999  t=0.19s
+  freq= 50 cond=A  GOAL  cost=  72.6  ratio=1.400  perturbs=0  lam=n/a  t=0.10s
+  freq= 50 cond=B  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=n/a  t=0.19s
+  freq= 50 cond=C  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=0.999  t=0.19s
+  freq= 30 cond=A  GOAL  cost=  72.6  ratio=1.400  perturbs=0  lam=n/a  t=0.09s
+  freq= 30 cond=B  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=n/a  t=0.17s
+  freq= 30 cond=C  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=0.999  t=0.18s
+  freq= 15 cond=A  GOAL  cost=  72.6  ratio=1.400  perturbs=0  lam=n/a  t=0.10s
+  freq= 15 cond=B  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=n/a  t=0.18s
+  freq= 15 cond=C  GOAL  cost= 131.7  ratio=2.538  perturbs=0  lam=0.999  t=0.18s
+
+[Cell 4] outer_seed=7  scen=seed2029167941_s0
+  dijkstra_cost=39.98
+  freq=inf cond=A  GOAL  cost= 289.6  ratio=7.244  perturbs=0  lam=n/a  t=0.11s
+  freq=inf cond=B  GOAL  cost=  84.9  ratio=2.124  perturbs=0  lam=n/a  t=0.18s
+  freq=inf cond=C  GOAL  cost= 599.8  ratio=15.002  perturbs=0  lam=0.999  t=0.43s
+  freq= 50 cond=A  GOAL  cost= 289.6  ratio=7.244  perturbs=0  lam=n/a  t=0.09s
+  freq= 50 cond=B  GOAL  cost=  84.9  ratio=2.124  perturbs=0  lam=n/a  t=0.17s
+  freq= 50 cond=C  GOAL  cost= 599.8  ratio=15.002  perturbs=0  lam=0.999  t=0.45s
+  freq= 30 cond=A  GOAL  cost= 289.6  ratio=7.244  perturbs=0  lam=n/a  t=0.09s
+  freq= 30 cond=B  GOAL  cost=  84.9  ratio=2.124  perturbs=0  lam=n/a  t=0.15s
+  freq= 30 cond=C  GOAL  cost= 599.8  ratio=15.002  perturbs=1  lam=0.999  t=0.44s
+  freq= 15 cond=A  GOAL  cost= 289.6  ratio=7.244  perturbs=0  lam=n/a  t=0.10s
+  freq= 15 cond=B  GOAL  cost=  84.9  ratio=2.124  perturbs=0  lam=n/a  t=0.16s
+  freq= 15 cond=C  GOAL  cost= 624.4  ratio=15.619  perturbs=2  lam=0.999  t=0.47s
+
+[Cell 5] outer_seed=314159  scen=seed1830621171_s0
+  dijkstra_cost=43.21
+  freq=inf cond=A  GOAL  cost= 488.7  ratio=11.309  perturbs=0  lam=n/a  t=0.11s
+  freq=inf cond=B  GOAL  cost=2575.5  ratio=59.607  perturbs=0  lam=n/a  t=1.41s
+  freq=inf cond=C  GOAL  cost= 685.9  ratio=15.873  perturbs=0  lam=0.999  t=0.38s
+  freq= 50 cond=A  GOAL  cost= 488.7  ratio=11.309  perturbs=0  lam=n/a  t=0.11s
+  freq= 50 cond=B  GOAL  cost=2586.4  ratio=59.857  perturbs=3  lam=n/a  t=1.30s
+  freq= 50 cond=C  GOAL  cost= 685.9  ratio=15.873  perturbs=0  lam=0.999  t=0.48s
+  freq= 30 cond=A  GOAL  cost= 488.7  ratio=11.309  perturbs=0  lam=n/a  t=0.11s
+  freq= 30 cond=B  GOAL  cost=2994.6  ratio=69.305  perturbs=6  lam=n/a  t=1.16s
+  freq= 30 cond=C  GOAL  cost=3706.9  ratio=85.790  perturbs=7  lam=0.999  t=1.29s
+  freq= 15 cond=A  GOAL  cost= 488.7  ratio=11.309  perturbs=1  lam=n/a  t=0.10s
+  freq= 15 cond=B  GOAL  cost= 898.0  ratio=20.782  perturbs=3  lam=n/a  t=0.41s
+  freq= 15 cond=C  GOAL  cost=1405.1  ratio=32.520  perturbs=5  lam=0.999  t=0.67s
+
+Saved 72 run records to runs\v3_realtime_25x25.json
+Traceback (most recent call last):
+  File "C:\Users\amirh\Desktop\Hybrid_Path_finding_Framework\scripts\run_v3_realtime_eval.py", line 392, in <module>
+    main()
+  File "C:\Users\amirh\Desktop\Hybrid_Path_finding_Framework\scripts\run_v3_realtime_eval.py", line 273, in main
+    print("\n\u2500\u2500 Paired t-tests at freq=30 \u2500\u2500")
+  File "C:\Users\amirh\miniconda3\envs\myproject\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 2-3: character maps to <undefined>

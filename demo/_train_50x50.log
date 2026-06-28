@@ -1,0 +1,29 @@
+Device: cuda:0
+GPU:    NVIDIA GeForce RTX 5080
+
+================================================================
+  Training 50x50 agents   device=cuda:0
+  GPU: NVIDIA GeForce RTX 5080
+  Grid:  {'grid_width': 50, 'grid_height': 50, 'extra_edges': 3, 'deactivate_prob': 0.22, 'node_deactivate_prob': 0.05}
+  Train: n_iter=10, eps=200, hidden=128
+================================================================
+
+  Training scenario (s0): Node_2147  ->  Node_215
+  grid_seed: 191664964
+  All 5 scenarios sampled and saved to manifest
+
+[warm] Building graph + oracles ...
+[warm] Training ...
+[warm] Done in 2239s  (grad_steps=8000)
+[warm] Saved: demo_agents\warm_50x50.pt
+
+[cold] Building graph ...
+[cold] Training (no oracles) ...
+[cold] Done in 517s  (grad_steps=7960)
+[cold] Saved: demo_agents\cold_50x50.pt
+
+Manifest written: demo_agents\manifest.json
+
+All done. Launch demo with:
+  uv run streamlit run demo/demo_app.py
+

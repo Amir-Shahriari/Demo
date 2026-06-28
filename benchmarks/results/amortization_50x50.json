@@ -1,0 +1,82 @@
+[
+  {
+    "batch_size": 1,
+    "gnn_total_s": 0.03765686667369058,
+    "gnn_per_query_ms": 37.65686667369058,
+    "gnn_per_query_ci_ms": 1.2007706583872424,
+    "astar_per_query_ms": 3.1758666737005115,
+    "speedup_vs_serial": 0.08433698696231061
+  },
+  {
+    "batch_size": 2,
+    "gnn_total_s": 0.03663403332272234,
+    "gnn_per_query_ms": 18.31701666136117,
+    "gnn_per_query_ci_ms": 0.568472809568599,
+    "astar_per_query_ms": 3.465133331095179,
+    "speedup_vs_serial": 0.18917563897862824
+  },
+  {
+    "batch_size": 4,
+    "gnn_total_s": 0.08339063332338507,
+    "gnn_per_query_ms": 20.84765833084627,
+    "gnn_per_query_ci_ms": 1.2626181286708444,
+    "astar_per_query_ms": 2.627900001243688,
+    "speedup_vs_serial": 0.12605252635762157
+  },
+  {
+    "batch_size": 8,
+    "gnn_total_s": 0.08447263332588288,
+    "gnn_per_query_ms": 10.55907916573536,
+    "gnn_per_query_ci_ms": 0.5403664951975643,
+    "astar_per_query_ms": 2.461895832918041,
+    "speedup_vs_serial": 0.23315440620115746
+  },
+  {
+    "batch_size": 16,
+    "gnn_total_s": 0.08159183332463726,
+    "gnn_per_query_ms": 5.099489582789829,
+    "gnn_per_query_ci_ms": 0.3381577762240899,
+    "astar_per_query_ms": 2.9207916668383405,
+    "speedup_vs_serial": 0.5727615714121007
+  },
+  {
+    "batch_size": 32,
+    "gnn_total_s": 0.08347076666541398,
+    "gnn_per_query_ms": 2.6084614582941867,
+    "gnn_per_query_ci_ms": 0.24080915767174602,
+    "astar_per_query_ms": 4.263410416873133,
+    "speedup_vs_serial": 1.6344540584706229
+  },
+  {
+    "batch_size": 64,
+    "gnn_total_s": 0.0818500666549274,
+    "gnn_per_query_ms": 1.2789072914832407,
+    "gnn_per_query_ci_ms": 0.017074019027397934,
+    "astar_per_query_ms": 3.111355729136752,
+    "speedup_vs_serial": 2.432823512584942
+  },
+  {
+    "batch_size": 128,
+    "gnn_total_s": 0.08557919998808454,
+    "gnn_per_query_ms": 0.6685874999069105,
+    "gnn_per_query_ci_ms": 0.07532384068144672,
+    "astar_per_query_ms": 2.8131945314271434,
+    "speedup_vs_serial": 4.20766845299805
+  },
+  {
+    "batch_size": 256,
+    "gnn_total_s": 0.08699106666608714,
+    "gnn_per_query_ms": 0.3398088541644029,
+    "gnn_per_query_ci_ms": 0.015714404304626808,
+    "astar_per_query_ms": 4.182916406193726,
+    "speedup_vs_serial": 12.309615699919314
+  },
+  {
+    "batch_size": 512,
+    "gnn_total_s": 0.09158843333716504,
+    "gnn_per_query_ms": 0.17888365886165047,
+    "gnn_per_query_ci_ms": 0.006713078160958133,
+    "astar_per_query_ms": 3.8546291015677525,
+    "speedup_vs_serial": 21.54824608405926
+  }
+]

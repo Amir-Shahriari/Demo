@@ -1,0 +1,66 @@
+QWarm-RL V3 Evaluation — 25 cell(s), lambda_max=1.0
+Checkpoint dir : runs\agents_v1
+Library dir    : runs\libraries
+Output         : runs_rerun\sweep_v3_adaptive.json
+
+  [ 1/25] seed=42  Node_639->Node_8583  (scen=seed191664964_s0)
+         v3=3852  strict=True  mean_lam=0.311  mean_sim=0.311  (53s)
+  [ 2/25] seed=42  Node_9676->Node_4109  (scen=seed191664964_s1)
+         v3=inf  strict=False  mean_lam=0.276  mean_sim=0.276  (98s)
+  [ 3/25] seed=42  Node_6699->Node_9404  (scen=seed191664964_s2)
+         v3=4178  strict=True  mean_lam=0.191  mean_sim=0.191  (48s)
+  [ 4/25] seed=42  Node_7003->Node_973  (scen=seed191664964_s3)
+         v3=inf  strict=False  mean_lam=0.360  mean_sim=0.360  (86s)
+  [ 5/25] seed=42  Node_1398->Node_8328  (scen=seed191664964_s4)
+         v3=15392  strict=True  mean_lam=0.161  mean_sim=0.161  (89s)
+  [ 6/25] seed=1337  Node_8905->Node_4587  (scen=seed1173222464_s0)
+         v3=13289  strict=True  mean_lam=0.514  mean_sim=0.514  (69s)
+  [ 7/25] seed=1337  Node_4596->Node_8916  (scen=seed1173222464_s1)
+         v3=inf  strict=False  mean_lam=0.387  mean_sim=0.387  (101s)
+  [ 8/25] seed=1337  Node_655->Node_7203  (scen=seed1173222464_s2)
+         v3=9272  strict=True  mean_lam=0.319  mean_sim=0.319  (92s)
+  [ 9/25] seed=1337  Node_6288->Node_9609  (scen=seed1173222464_s3)
+         v3=10413  strict=True  mean_lam=0.305  mean_sim=0.305  (71s)
+  [10/25] seed=1337  Node_1336->Node_7099  (scen=seed1173222464_s4)
+         v3=inf  strict=False  mean_lam=0.486  mean_sim=0.486  (96s)
+  [11/25] seed=2024  Node_9959->Node_786  (scen=seed518677876_s0)
+         v3=9776  strict=True  mean_lam=0.252  mean_sim=0.252  (84s)
+  [12/25] seed=2024  Node_1423->Node_8680  (scen=seed518677876_s1)
+         v3=inf  strict=False  mean_lam=0.293  mean_sim=0.293  (103s)
+  [13/25] seed=2024  Node_5888->Node_8002  (scen=seed518677876_s2)
+         v3=inf  strict=False  mean_lam=0.513  mean_sim=0.513  (141s)
+  [14/25] seed=2024  Node_2781->Node_7210  (scen=seed518677876_s3)
+         v3=inf  strict=False  mean_lam=0.403  mean_sim=0.403  (120s)
+  [15/25] seed=2024  Node_8339->Node_882  (scen=seed518677876_s4)
+         v3=inf  strict=False  mean_lam=0.221  mean_sim=0.221  (91s)
+  [16/25] seed=7  Node_2549->Node_9905  (scen=seed2029167941_s0)
+         v3=5105  strict=True  mean_lam=0.420  mean_sim=0.420  (62s)
+  [17/25] seed=7  Node_1603->Node_8575  (scen=seed2029167941_s1)
+         v3=2755  strict=True  mean_lam=0.538  mean_sim=0.538  (57s)
+  [18/25] seed=7  Node_2476->Node_9933  (scen=seed2029167941_s2)
+         v3=inf  strict=False  mean_lam=0.392  mean_sim=0.392  (98s)
+  [19/25] seed=7  Node_1925->Node_9691  (scen=seed2029167941_s3)
+         v3=inf  strict=False  mean_lam=0.412  mean_sim=0.412  (71s)
+  [20/25] seed=7  Node_8804->Node_1863  (scen=seed2029167941_s4)
+         v3=5359  strict=True  mean_lam=0.406  mean_sim=0.406  (51s)
+  [21/25] seed=314159  Node_1222->Node_7894  (scen=seed1830621171_s0)
+         v3=inf  strict=False  mean_lam=0.411  mean_sim=0.411  (47s)
+  [22/25] seed=314159  Node_5210->Node_9988  (scen=seed1830621171_s1)
+         v3=6161  strict=True  mean_lam=0.432  mean_sim=0.432  (66s)
+  [23/25] seed=314159  Node_581->Node_4507  (scen=seed1830621171_s2)
+         v3=inf  strict=False  mean_lam=0.376  mean_sim=0.376  (78s)
+  [24/25] seed=314159  Node_433->Node_8666  (scen=seed1830621171_s3)
+         v3=11608  strict=True  mean_lam=0.366  mean_sim=0.366  (69s)
+  [25/25] seed=314159  Node_2002->Node_9162  (scen=seed1830621171_s4)
+         v3=inf  strict=False  mean_lam=0.377  mean_sim=0.377  (59s)
+
+Results saved to runs_rerun\sweep_v3_adaptive.json
+
+                     V1 (all 25) V2 (all 25) V3 (25 cells)
+--------------------------------------------------------
+goal-reach               6/25        8/25       12/25
+win vs ctrl              6/25        8/25        7/25
+mean cost                   2248        3514         8097
+mean lam (V3)                n/a        0.50        0.365
+
+V2 reproduction check (25 matched cells): published=8/25  control=10/25  deviation=25%  FLAG

@@ -1,0 +1,67 @@
+Selected 10 cells across 5 seeds.
+Loaded 10 lambda_max=1.0 baseline entries from sweep_v3_adaptive.json.
+
+[1/30..] seed=7 scen=seed2029167941_s0 src=Node_2549 dst=Node_9905
+  lambda_max=0.5: reached=True cost=6580.7 mean_lam=0.212 mean_sim=0.424 (5132ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.624 mean_sim=0.416 (2879ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=0.830 mean_sim=0.415 (2959ms)
+
+[4/30..] seed=7 scen=seed2029167941_s1 src=Node_1603 dst=Node_8575
+  lambda_max=0.5: reached=True cost=7141.6 mean_lam=0.272 mean_sim=0.545 (12784ms)
+  lambda_max=1.5: reached=True cost=8885.4 mean_lam=0.814 mean_sim=0.543 (18813ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=1.086 mean_sim=0.543 (35395ms)
+
+[7/30..] seed=42 scen=seed191664964_s0 src=Node_639 dst=Node_8583
+  lambda_max=0.5: reached=True cost=3717.7 mean_lam=0.156 mean_sim=0.311 (11745ms)
+  lambda_max=1.5: reached=True cost=3851.6 mean_lam=0.466 mean_sim=0.311 (9024ms)
+  lambda_max=2.0: reached=True cost=5616.0 mean_lam=0.630 mean_sim=0.315 (5924ms)
+
+[10/30..] seed=42 scen=seed191664964_s1 src=Node_9676 dst=Node_4109
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.138 mean_sim=0.276 (14343ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.415 mean_sim=0.277 (16882ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=0.554 mean_sim=0.277 (9885ms)
+
+[13/30..] seed=1337 scen=seed1173222464_s0 src=Node_8905 dst=Node_4587
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.258 mean_sim=0.516 (38415ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.767 mean_sim=0.511 (52771ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=1.026 mean_sim=0.513 (49295ms)
+
+[16/30..] seed=1337 scen=seed1173222464_s1 src=Node_4596 dst=Node_8916
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.194 mean_sim=0.387 (35642ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.580 mean_sim=0.387 (23359ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=0.773 mean_sim=0.386 (17440ms)
+
+[19/30..] seed=2024 scen=seed518677876_s0 src=Node_9959 dst=Node_786
+  lambda_max=0.5: reached=True cost=3266.6 mean_lam=0.122 mean_sim=0.244 (13702ms)
+  lambda_max=1.5: reached=True cost=7999.6 mean_lam=0.378 mean_sim=0.252 (21369ms)
+  lambda_max=2.0: reached=True cost=4536.7 mean_lam=0.486 mean_sim=0.243 (11232ms)
+
+[22/30..] seed=2024 scen=seed518677876_s1 src=Node_1423 dst=Node_8680
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.149 mean_sim=0.297 (48239ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.431 mean_sim=0.288 (49633ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=0.577 mean_sim=0.289 (26239ms)
+
+[25/30..] seed=314159 scen=seed1830621171_s0 src=Node_1222 dst=Node_7894
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.209 mean_sim=0.418 (756ms)
+  lambda_max=1.5: reached=False cost=inf mean_lam=0.619 mean_sim=0.412 (1412ms)
+  lambda_max=2.0: reached=False cost=inf mean_lam=0.828 mean_sim=0.414 (4473ms)
+
+[28/30..] seed=314159 scen=seed1830621171_s1 src=Node_5210 dst=Node_9988
+  lambda_max=0.5: reached=False cost=inf mean_lam=0.219 mean_sim=0.438 (23999ms)
+  lambda_max=1.5: reached=True cost=9738.5 mean_lam=0.650 mean_sim=0.433 (11511ms)
+  lambda_max=2.0: reached=True cost=10807.2 mean_lam=0.872 mean_sim=0.436 (11532ms)
+
+Saved 30 records to C:\Users\amirh\Desktop\Hybrid_Path_finding_Framework\runs_rerun\v3_lambda_ablation.json
+
+======================================================================
+  lambda_max sensitivity summary (10-cell subset)
+======================================================================
+  lambda_max  goal-reach    mean cost (reached)   mean lam_eff  mean max-sim
+  --------------------------------------------------------------------
+  0.5         4/10          5176.7                0.193         0.386       
+  1.0         6/10          6822.9                0.383         0.383        <- (from sweep_v3_adaptive.json)
+  1.5         4/10          7618.8                0.574         0.383       
+  2.0         3/10          6986.6                0.766         0.383       
+======================================================================
+
+Interpretation: Goal-reach DEGRADES at high lambda_max: library is over-influential when given headroom above its natural similarity ceiling.
