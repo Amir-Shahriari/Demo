@@ -13,4 +13,6 @@ report/results.md
 dist/
 .env
 MAIN_BUILD_PROMPT_V2.md
-docs/
+.docs/
+.claude/
+.verify_demo_claims
