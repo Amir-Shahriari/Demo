@@ -31,6 +31,14 @@ def block_network(monkeypatch):
     socket construction outright makes the test fail for a reason that has
     nothing to do with the app talking to the network. Blocking connect() to
     non-loopback addresses instead still catches any genuine outbound call.
+
+    Known gap: on Windows, asyncio's ProactorEventLoop performs outbound
+    connects via `_overlapped.ConnectEx` on the raw socket fd, bypassing
+    `socket.socket.connect`/`connect_ex` entirely -- so this guard does not
+    catch an async-native outbound call (e.g. `asyncio.open_connection`,
+    or an `httpx.AsyncClient`/`aiohttp` request made through the default
+    asyncio transport). demo_app/server.py has no such call today; if one is
+    ever added, this test would need a loop-level guard too.
     """
     real_connect = socket.socket.connect
     real_connect_ex = socket.socket.connect_ex
