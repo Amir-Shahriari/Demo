@@ -387,6 +387,11 @@
       <button class="btn primary" id="btnRun" onclick="runReach()" disabled>Load</button>
       <button class="btn" id="btnPlay" onclick="togglePlay()" disabled>▶ Play</button>
       <button class="btn" id="btnReset" onclick="resetAnim()" disabled>◀ Reset</button>
+      <select id="speedSelect" onchange="onSpeedChange()">
+        <option value="200">1×</option>
+        <option value="50">4×</option>
+        <option value="0">Instant</option>
+      </select>
       <button class="btn" onclick="resetToDefaults()" title="Restore the known-good default scenario (25x25_s1, 1x, full pool)" style="margin-left:6px;">↺ Reset to defaults</button>
       <span id="loadingIndicator" style="display:none;color:var(--muted);font-size:12px;">
         <span class="spinner"></span> Loading…
@@ -565,6 +570,7 @@ let _animStep  = 0;
 let _maxStep   = 0;
 let _playTimer = null;
 let _isPlaying = false;
+let _stepDelayMs = 200;
 let _inFlightController = null;
 
 /* Transform: map node coords → canvas px */
@@ -1074,6 +1080,10 @@ function updateStepLabel() {
   document.getElementById('stepLabel').textContent = `${_animStep} / ${_maxStep}`;
 }
 
+function onSpeedChange() {
+  _stepDelayMs = parseInt(document.getElementById('speedSelect').value, 10);
+}
+
 function togglePlay() {
   if (_isPlaying) { stopPlay(); }
   else             { startPlay(); }
@@ -1088,6 +1098,15 @@ function startPlay() {
 
 function step() {
   if (!_isPlaying) return;
+  if (_stepDelayMs === 0) {
+    // Instant: jump straight to the final frame.
+    _animStep = _maxStep;
+    document.getElementById('stepSlider').value = _animStep;
+    updateStepLabel();
+    renderAll();
+    stopPlay();
+    return;
+  }
   if (_animStep >= _maxStep) {
     stopPlay();
     return;
@@ -1096,7 +1115,7 @@ function step() {
   document.getElementById('stepSlider').value = _animStep;
   updateStepLabel();
   renderAll();
-  _playTimer = setTimeout(step, 200);
+  _playTimer = setTimeout(step, _stepDelayMs);
 }
 
 function stopPlay() {
