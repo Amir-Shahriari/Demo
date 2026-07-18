@@ -432,6 +432,7 @@ def _build_wire_format(
         "cost_ratio_vs_dijkstra": warm_ratio,
         "mean_latency_ms": warm_res["mean_latency_ms"],
         "encode_ms": warm_res["encode_ms"],
+        "hit_step_budget": warm_res["hit_step_budget"],
     }
 
     cold_res = _rollout(cold_agent, g, src, dst)
@@ -450,6 +451,7 @@ def _build_wire_format(
         "cost_ratio_vs_dijkstra": cold_ratio,
         "mean_latency_ms": cold_res["mean_latency_ms"],
         "encode_ms": cold_res["encode_ms"],
+        "hit_step_budget": cold_res["hit_step_budget"],
     }
 
     return {
@@ -912,6 +914,7 @@ async def post_sandbox(req: SandboxRequest):
         "cost_ratio_vs_dijkstra": warm_ratio,
         "mean_latency_ms": warm_res["mean_latency_ms"],
         "encode_ms": warm_res["encode_ms"],
+        "hit_step_budget": warm_res["hit_step_budget"],
     }
 
     # Cold rollout
@@ -931,6 +934,7 @@ async def post_sandbox(req: SandboxRequest):
         "cost_ratio_vs_dijkstra": cold_ratio,
         "mean_latency_ms": cold_res["mean_latency_ms"],
         "encode_ms": cold_res["encode_ms"],
+        "hit_step_budget": cold_res["hit_step_budget"],
     }
 
     result = {
