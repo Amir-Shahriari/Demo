@@ -1,3 +1,7 @@
+> **Superseded.** This describes the old Streamlit demo (`legacy/demo_streamlit_app.py`).
+> The current ICDM 2026 demo is the FastAPI app in `demo_app/` — see `demo_app/README.md`.
+> Kept here for history; not part of the live demo path.
+
 # QWarm-RL Demo — ICDM 2026
 
 Interactive Streamlit demo for the paper:
