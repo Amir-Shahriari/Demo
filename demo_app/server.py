@@ -580,6 +580,7 @@ async def lifespan(app: FastAPI):
                                 "cost_ratio_vs_dijkstra": oratio,
                                 "mean_latency_ms": ores["mean_latency_ms"],
                                 "encode_ms": ores["encode_ms"],
+                                "hit_step_budget": ores["hit_step_budget"],
                             },
                         }
 

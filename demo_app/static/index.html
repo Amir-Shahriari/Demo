@@ -799,8 +799,8 @@ async function runReach() {
     _reach = JSON.parse(fixed);
     if (myController !== _inFlightController) return; // a newer request has since started
   } catch(e) {
+    if (e.name === 'AbortError') { return; }
     document.getElementById('btnRun').disabled = false;
-    if (e.name === 'AbortError') { setLoading(false); return; }
     showError('reachError', 'Failed to load scenario: ' + e.message);
     setLoading(false);
     return;
@@ -1403,8 +1403,13 @@ function renderSandboxResults() {
     return (v === null || v === undefined) ? 'N/A' : v.toFixed(2) + '×';
   }
 
-  const warmIcon = w.reached ? '✓ reached' : '✗ failed';
-  const coldIcon = c.reached ? '✓ reached' : '✗ failed';
+  function reachStr(reached, hitBudget) {
+    if (d.structurally_unsolvable) return '⊘ no path exists (verified by Dijkstra)';
+    if (!reached && hitBudget) return '⏱ budget expired';
+    return reached ? '✓ reached' : '✗ failed';
+  }
+  const warmIcon = reachStr(w.reached, w.hit_step_budget);
+  const coldIcon = reachStr(c.reached, c.hit_step_budget);
 
   document.getElementById('srWarmRow').innerHTML =
     `<span class="sr-warm">Warm:</span> ${warmIcon}  steps=${w.steps}  cost=${fmtCost(w.cost)}  ratio=${fmtRatio(w.cost_ratio_vs_dijkstra)}`;
