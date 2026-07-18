@@ -147,9 +147,10 @@
     border-radius: 9px;
     text-transform: uppercase;
   }
-  .badge.reached  { background: rgba(63,185,80,.2); color: var(--green); }
-  .badge.failed   { background: rgba(248,81,73,.2); color: var(--red); }
-  .badge.dijkstra { background: rgba(88,166,255,.15); color: var(--blue); }
+  .badge.reached    { background: rgba(63,185,80,.2); color: var(--green); }
+  .badge.failed     { background: rgba(248,81,73,.2); color: var(--red); }
+  .badge.dijkstra   { background: rgba(88,166,255,.15); color: var(--blue); }
+  .badge.unsolvable { background: rgba(139,149,158,.25); color: var(--muted, #8b949e); }
 
   /* ── Slider row ───────────────────────────────────────────────── */
   .slider-row {
@@ -386,6 +387,7 @@
       <button class="btn primary" id="btnRun" onclick="runReach()" disabled>Load</button>
       <button class="btn" id="btnPlay" onclick="togglePlay()" disabled>▶ Play</button>
       <button class="btn" id="btnReset" onclick="resetAnim()" disabled>◀ Reset</button>
+      <button class="btn" onclick="resetToDefaults()" title="Restore the known-good default scenario (25x25_s1, 1x, full pool)" style="margin-left:6px;">↺ Reset to defaults</button>
       <span id="loadingIndicator" style="display:none;color:var(--muted);font-size:12px;">
         <span class="spinner"></span> Loading…
       </span>
@@ -523,6 +525,11 @@
 
   </div><!-- /tab-sandbox -->
 
+  <div id="globalErrorBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#7a1f1f;color:#fff;padding:12px 20px;font-size:14px;z-index:9999;align-items:center;justify-content:space-between;">
+    <span id="globalErrorMsg">Something went wrong.</span>
+    <button onclick="resetToDefaults()" style="margin-left:16px;">Reset to defaults</button>
+  </div>
+
 </main>
 
 <script>
@@ -558,9 +565,42 @@ let _animStep  = 0;
 let _maxStep   = 0;
 let _playTimer = null;
 let _isPlaying = false;
+let _inFlightController = null;
 
 /* Transform: map node coords → canvas px */
 let _transform = null;  // { scaleX, scaleY, offX, offY, radius }
+
+/* ================================================================
+   Global error safety net (kiosk hardening)
+   ================================================================ */
+function showGlobalError(msg) {
+  document.getElementById('globalErrorMsg').textContent = msg;
+  document.getElementById('globalErrorBanner').style.display = 'flex';
+}
+
+function hideGlobalError() {
+  document.getElementById('globalErrorBanner').style.display = 'none';
+}
+
+window.addEventListener('error', (e) => {
+  showGlobalError('An unexpected error occurred. Click Reset to recover.');
+});
+window.addEventListener('unhandledrejection', (e) => {
+  showGlobalError('An unexpected error occurred. Click Reset to recover.');
+});
+
+async function resetToDefaults() {
+  hideGlobalError();
+  stopPlay();
+  if (_inFlightController) { _inFlightController.abort(); _inFlightController = null; }
+  document.getElementById('perturbSelect').value = '1.0';
+  document.getElementById('oracleSelect').value = 'full_pool';
+  const sel = document.getElementById('scenSelect');
+  const prefer = _cells.findIndex(c => c.cell_id === '25x25_s1');
+  if (prefer >= 0) sel.selectedIndex = prefer;
+  onPerturbChange();
+  await runReach();
+}
 
 /* ================================================================
    Tab switching
@@ -714,12 +754,17 @@ function populateCellsTable() {
 async function runReach() {
   const cellId = document.getElementById('scenSelect').value;
   if (!cellId) return;
+  if (_inFlightController) { _inFlightController.abort(); }
+  _inFlightController = new AbortController();
+  const myController = _inFlightController;
 
   stopPlay();
   clearCanvases();
   clearMetrics();
   hideError('reachError');
+  hideGlobalError();
   setLoading(true);
+  document.getElementById('btnRun').disabled = true;
 
   const perturb = parseFloat(document.getElementById('perturbSelect').value) || 1.0;
   const oSel = document.getElementById('oracleSelect');
@@ -734,13 +779,15 @@ async function runReach() {
       res = await fetch('/oracle_reach', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cell_id: cellId, oracle_arm: oracleArm })
+        body: JSON.stringify({ cell_id: cellId, oracle_arm: oracleArm }),
+        signal: myController.signal
       });
     } else {
       res = await fetch('/reach', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cell_id: cellId, perturb_multiplier: perturb })
+        body: JSON.stringify({ cell_id: cellId, perturb_multiplier: perturb }),
+        signal: myController.signal
       });
     }
     if (!res.ok) {
@@ -750,13 +797,17 @@ async function runReach() {
     const text = await res.text();
     const fixed = text.replace(/:\s*Infinity\b/g, ': null');
     _reach = JSON.parse(fixed);
+    if (myController !== _inFlightController) return; // a newer request has since started
   } catch(e) {
+    document.getElementById('btnRun').disabled = false;
+    if (e.name === 'AbortError') { setLoading(false); return; }
     showError('reachError', 'Failed to load scenario: ' + e.message);
     setLoading(false);
     return;
   }
 
   setLoading(false);
+  document.getElementById('btnRun').disabled = false;
   buildTransform();
   _maxStep = Math.max(
     (_reach.warm.path || []).length - 1,
@@ -951,26 +1002,35 @@ function renderMetrics() {
   const d = _reach.dijkstra;
 
   const warmBadge = document.getElementById('warmBadge');
-  warmBadge.textContent = w.reached ? 'REACHED' : 'FAILED';
-  warmBadge.className = 'badge ' + (w.reached ? 'reached' : 'failed');
+  warmBadge.textContent = d.structurally_unsolvable ? 'NO PATH' : (w.reached ? 'REACHED' : 'FAILED');
+  warmBadge.className = 'badge ' + (d.structurally_unsolvable ? 'unsolvable' : (w.reached ? 'reached' : 'failed'));
 
   const coldBadge = document.getElementById('coldBadge');
-  coldBadge.textContent = c.reached ? 'REACHED' : 'FAILED';
-  coldBadge.className = 'badge ' + (c.reached ? 'reached' : 'failed');
+  coldBadge.textContent = d.structurally_unsolvable ? 'NO PATH' : (c.reached ? 'REACHED' : 'FAILED');
+  coldBadge.className = 'badge ' + (d.structurally_unsolvable ? 'unsolvable' : (c.reached ? 'reached' : 'failed'));
 
   document.getElementById('warmMetrics').innerHTML =
-    metricHtml(w.reached, w.steps, w.cost, w.cost_ratio_vs_dijkstra, w.mean_latency_ms);
+    metricHtml(w.reached, w.steps, w.cost, w.cost_ratio_vs_dijkstra, w.mean_latency_ms,
+               w.hit_step_budget, d.structurally_unsolvable);
   document.getElementById('coldMetrics').innerHTML =
-    metricHtml(c.reached, c.steps, c.cost, c.cost_ratio_vs_dijkstra, c.mean_latency_ms);
+    metricHtml(c.reached, c.steps, c.cost, c.cost_ratio_vs_dijkstra, c.mean_latency_ms,
+               c.hit_step_budget, d.structurally_unsolvable);
   document.getElementById('dijkMetrics').innerHTML = `
     <span class="metric-item"><span class="metric-label">cost: </span><span class="metric-val">${d.cost != null ? d.cost.toFixed(2) : '∞'}</span></span>
     <span class="metric-item"><span class="metric-label">path len: </span><span class="metric-val">${(d.path || []).length}</span></span>
   `;
 }
 
-function metricHtml(reached, steps, cost, ratio, latency_ms) {
+function metricHtml(reached, steps, cost, ratio, latency_ms, hitBudget, structurallyUnsolvable) {
   const okBad = reached ? 'ok' : 'bad';
-  const reachStr = reached ? '✓ reached' : '✗ failed';
+  let reachStr;
+  if (structurallyUnsolvable) {
+    reachStr = '⊘ no path exists (verified by Dijkstra)';
+  } else if (!reached && hitBudget) {
+    reachStr = '⏱ budget expired';
+  } else {
+    reachStr = reached ? '✓ reached' : '✗ failed';
+  }
   const costStr  = (cost === Infinity || cost === null) ? '∞' : cost.toFixed(1);
   const ratioStr = ratio != null ? ratio.toFixed(2) + '×' : 'N/A';
   return `
