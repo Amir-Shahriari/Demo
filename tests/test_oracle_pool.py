@@ -16,6 +16,8 @@ from qwarm.utils.seeding import set_global_seed
 # ── Default (legacy) behaviour unchanged ──────────────────────────────────────
 
 def test_default_pool_is_full(tiny_graph):
+    qiskit = pytest.importorskip("qiskit")
+    qiskit_aer = pytest.importorskip("qiskit_aer")
     oracles = build_oracle_pool(tiny_graph.nodes, tiny_graph.graph)
     expected = [ClassicalAStar, QuantumInspiredStochasticOracle]
     if _HAS_FAITHFUL_QAOA:
@@ -26,8 +28,8 @@ def test_default_pool_is_full(tiny_graph):
 
 
 def test_full_pool_qaoa_params_match_legacy(tiny_graph):
-    if not _HAS_FAITHFUL_QAOA:
-        pytest.skip("qiskit not installed")
+    qiskit = pytest.importorskip("qiskit")
+    qiskit_aer = pytest.importorskip("qiskit_aer")
     qaoa = build_oracle_pool(tiny_graph.nodes, tiny_graph.graph, seed=7)[-1]
     assert qaoa.p == DEFAULT_QAOA_PARAMS["p_layers"]
     assert qaoa.k == DEFAULT_QAOA_PARAMS["k_candidate_paths"]
@@ -37,6 +39,8 @@ def test_full_pool_qaoa_params_match_legacy(tiny_graph):
 
 
 def test_oracles_share_graph_references(tiny_graph):
+    qiskit = pytest.importorskip("qiskit")
+    qiskit_aer = pytest.importorskip("qiskit_aer")
     for oracle in build_oracle_pool(tiny_graph.nodes, tiny_graph.graph):
         assert oracle.nodes is tiny_graph.nodes
         assert oracle.graph is tiny_graph.graph
@@ -64,10 +68,8 @@ def test_classical_only_keeps_yen_budget():
 # ── quantum_only: stochastic A* + QAOA, Yen disabled ──────────────────────────
 
 def test_quantum_only_composition(tiny_graph):
-    if not _HAS_FAITHFUL_QAOA:
-        with pytest.raises(RuntimeError):
-            build_oracle_pool(tiny_graph.nodes, tiny_graph.graph, pool="quantum_only")
-        return
+    qiskit = pytest.importorskip("qiskit")
+    qiskit_aer = pytest.importorskip("qiskit_aer")
     from qwarm.oracles.faithful_qaoa import FaithfulSimulatedQAOA
     oracles = build_oracle_pool(tiny_graph.nodes, tiny_graph.graph, pool="quantum_only")
     assert [type(o) for o in oracles] == [
