@@ -193,7 +193,8 @@ def _rollout(
     total_cost = 0.0
     decide_times: list[float] = []
 
-    for _ in range(max_steps):
+    hit_step_budget = False
+    for step_i in range(max_steps):
         if current == dst:
             break
 
@@ -222,6 +223,9 @@ def _rollout(
         current = chosen
         path.append(current)
         visited.add(current)
+    else:
+        # for/else: loop completed all max_steps without a `break`
+        hit_step_budget = (current != dst) and bool(valid_actions)
 
     reached = current == dst
     mean_latency_ms = float(sum(decide_times) / len(decide_times)) if decide_times else 0.0
@@ -234,6 +238,7 @@ def _rollout(
         "raw_cost": total_cost,
         "encode_ms": encode_ms,
         "mean_latency_ms": mean_latency_ms,
+        "hit_step_budget": hit_step_budget,
     }
 
 
@@ -307,7 +312,8 @@ def _rollout_blocked(
     total_cost = 0.0
     decide_times: list[float] = []
 
-    for _ in range(max_steps):
+    hit_step_budget = False
+    for step_i in range(max_steps):
         if current == dst:
             break
         valid_actions: list[str] = []
@@ -332,6 +338,9 @@ def _rollout_blocked(
         current = chosen
         path.append(current)
         visited.add(current)
+    else:
+        # for/else: loop completed all max_steps without a `break`
+        hit_step_budget = (current != dst) and bool(valid_actions)
 
     reached = current == dst
     mean_latency_ms = float(sum(decide_times) / len(decide_times)) if decide_times else 0.0
@@ -343,6 +352,7 @@ def _rollout_blocked(
         "raw_cost": total_cost,
         "encode_ms": encode_ms,
         "mean_latency_ms": mean_latency_ms,
+        "hit_step_budget": hit_step_budget,
     }
 
 
@@ -403,6 +413,7 @@ def _build_wire_format(
     dijkstra_section = {
         "path": dijk_path_idx,
         "cost": dijk_cost if dijk_cost != float("inf") else None,
+        "structurally_unsolvable": dijk_cost == float("inf"),
     }
 
     warm_res = _rollout(warm_agent, g, src, dst)
@@ -611,6 +622,23 @@ async def lifespan(app: FastAPI):
 # ---------------------------------------------------------------------------
 
 app = FastAPI(title="ICDM 2026 GNN-DQN Demo", lifespan=lifespan)
+
+
+from fastapi.requests import Request
+
+
+@app.exception_handler(Exception)
+async def _friendly_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Never leak a Python traceback to the browser — always a small JSON error."""
+    print(f"[error] {request.method} {request.url.path}: {type(exc).__name__}: {exc}", flush=True)
+    return JSONResponse(
+        status_code=500,
+        content={
+            "error": True,
+            "code": type(exc).__name__,
+            "message": "Something went wrong running this scenario. Click Reset and try again.",
+        },
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -864,6 +892,7 @@ async def post_sandbox(req: SandboxRequest):
     dijkstra_section = {
         "path": dijk_path_idx,
         "cost": dijk_cost if dijk_cost != float("inf") else None,
+        "structurally_unsolvable": dijk_cost == float("inf"),
     }
 
     # Warm rollout
