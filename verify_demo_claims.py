@@ -15,6 +15,8 @@ SWEEP_25 = ROOT / "runs" / "sweep_phase3_final.json"
 SWEEP_50_1X = ROOT / "runs" / "sweep_50x50" / "sweep_v1_50x50_1x.json"
 SWEEP_50_4X = ROOT / "runs" / "sweep_50x50" / "sweep_v1_50x50_4x.json"
 FLEET = ROOT / "runs" / "fleet_1779277545_seed42" / "fleet_results.json"
+REACHABILITY_AUDIT = ROOT / "runs" / "eval_reachability_audit.json"
+ABLATION_PARTIAL = ROOT / "runs" / "demo_source_ablation_partial.json"
 
 
 def load_json(path: Path):
@@ -103,6 +105,35 @@ def check_time(label, got, expected, rel_tol, unit, results):
         results.append(f"{label}: got={got:.4f}, expected={expected:.4f}")
 
 
+def check_ablation_subset_reach(rows, arm, expected_n, results):
+    """Check that every recorded row for `arm` in the ablation partial results is strict=True.
+
+    NOTE: this checks the cells that were actually trained for this arm (expected_n of them),
+    not full 24/24 coverage — classical_only/quantum_only were never trained on all 24
+    solvable 25x25 cells (see CLAIMS_AUDIT.md fix-list item 3). Do not widen this without
+    new training data.
+    """
+    arm_rows = [r for r in rows if r.get("arm") == arm]
+    n = len(arm_rows)
+    reached = sum(1 for r in arm_rows if r.get("strict"))
+    label = f"ablation {arm} reach (subset of {expected_n} trained cells, NOT full 24)"
+    mark = "PASS" if (n == expected_n and reached == n) else "FAIL"
+    print(f"  [{mark}] {label}: got={reached}/{n}  expected={expected_n}/{expected_n}")
+    if not (n == expected_n and reached == n):
+        results.append(f"{label}: got={reached}/{n}, expected={expected_n}/{expected_n}")
+
+
+def check_solvable_reach(label, records, audit_solvable_ids, id_key, expected_num, expected_den, results):
+    """Reach over structurally-solvable cells only (excludes known-unsolvable instances)."""
+    solvable_records = [r for r in records if r.get(id_key) in audit_solvable_ids]
+    den = len(solvable_records)
+    num = sum(1 for r in solvable_records if r.get("warm_strict"))
+    mark = "PASS" if (num == expected_num and den == expected_den) else "FAIL"
+    print(f"  [{mark}] {label}: got={num}/{den}  expected={expected_num}/{expected_den}")
+    if not (num == expected_num and den == expected_den):
+        results.append(f"{label}: got={num}/{den}, expected={expected_num}/{expected_den}")
+
+
 def main():
     failures = []
 
@@ -151,6 +182,25 @@ def main():
     check_count("win count", win_4x, 24, 1, n4x, failures)
     check_ratio("mean warm ratio", mean_ratio_4x, 14.8, 0.20, failures)
     check_ratio("median warm ratio", med_ratio_4x, 4.3, 0.30, failures)
+
+    # ── Reach over solvable cells only (excludes known-unsolvable instances) ──
+    # NOTE: eval_reachability_audit.json's actual key for "structurally solvable"
+    # is `reachable` (boolean), NOT `solvable` — the brief's guessed key name did
+    # not match the real committed file. `scenario_id` and `scale` guesses were
+    # correct and verified against the live file.
+    audit = load_json(REACHABILITY_AUDIT)
+    solvable_ids_25 = {r["scenario_id"] for r in audit if r.get("scale") == "25x25" and r.get("reachable")}
+    solvable_ids_50 = {r["scenario_id"] for r in audit if r.get("scale") == "50x50" and r.get("reachable")}
+
+    print("\nReach over solvable cells only:")
+    check_solvable_reach("25x25 warm reach / solvable", recs25, solvable_ids_25, "scenario_id", 24, 24, failures)
+    check_solvable_reach("50x50 1x warm reach / solvable", recs1x, solvable_ids_50, "scenario_id", 22, 22, failures)
+
+    # ── Source ablation: reach over the cells actually trained per arm ────────
+    print("\nSource ablation (subset actually trained per arm):")
+    ablation_rows = load_json(ABLATION_PARTIAL)
+    check_ablation_subset_reach(ablation_rows, "classical_only", 5, failures)
+    check_ablation_subset_reach(ablation_rows, "quantum_only", 4, failures)
 
     # ── Fleet ──────────────────────────────────────────────────────────────
     fleet = load_json(FLEET)

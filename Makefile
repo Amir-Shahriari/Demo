@@ -20,6 +20,9 @@ demo:
 benchmark:
 	uv run python scripts/run_acceptance_gates.py --config configs/default.yaml --seed 42
 
+verify-claims:
+	uv run python verify_demo_claims.py
+
 gpu-bench:
 	uv run python scripts/run_fleet_benchmark.py --seed 42 --grid-size 100 --queries 1000 --repeats 5
 
