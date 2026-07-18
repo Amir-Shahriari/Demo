@@ -1,4 +1,4 @@
-.PHONY: install lint test smoke benchmark figures gpu-bench all clean
+.PHONY: install lint test smoke demo benchmark figures gpu-bench verify-claims all clean
 
 install:
 	uv sync --extra dev
@@ -12,6 +12,10 @@ test:
 
 smoke:
 	uv run pytest tests/test_smoke_pipeline.py -q
+
+demo:
+	uv sync --extra dev
+	uv run python scripts/run_demo.py
 
 benchmark:
 	uv run python scripts/run_acceptance_gates.py --config configs/default.yaml --seed 42
