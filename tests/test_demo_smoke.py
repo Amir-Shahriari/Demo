@@ -40,6 +40,9 @@ def test_smoke_oracle_source_arms_25x25():
                 "/oracle_reach", json={"cell_id": oracle_cell["cell_id"], "oracle_arm": arm}
             )
             assert resp.status_code == 200, resp.text
+            body = resp.json()
+            assert "warm" in body and "cold" in body and "dijkstra" in body
+            assert "reached" in body["warm"]
 
 
 def test_smoke_sandbox_endpoint():
@@ -56,3 +59,6 @@ def test_smoke_sandbox_endpoint():
             "/sandbox", json={"blocked": [], "src_idx": src_idx, "dst_idx": dst_idx, "cell_id": cell_id}
         )
         assert resp.status_code == 200, resp.text
+        body = resp.json()
+        assert "warm" in body and "cold" in body and "dijkstra" in body
+        assert "reached" in body["warm"] and "reached" in body["cold"]
