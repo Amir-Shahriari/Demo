@@ -377,11 +377,11 @@
       <select id="scenSelect" onchange="onScenarioChange()">
         <option value="">Loading…</option>
       </select>
-      <label for="perturbSelect" style="margin-left:6px;">OOD stress test:</label>
+      <label for="perturbSelect" style="margin-left:6px;">Perturbation:</label>
       <select id="perturbSelect" onchange="onPerturbChange()" style="min-width:260px;" title="Training level uses the exact graph the paper's numbers are reported on. Low/High rebuild the graph from scratch at a different edge-fail rate — this is a fresh out-of-distribution realisation, not a mild variation on training.">
         <option value="1.0">Training level (paper numbers apply)</option>
-        <option value="0.5">Low — fresh OOD realisation (0.5× edge-fail)</option>
-        <option value="2.0">High — fresh OOD realisation (2× edge-fail)</option>
+        <option value="0.5">Low (0.5× edge-fail) — off-training = new graph realisation</option>
+        <option value="2.0">High (2× edge-fail) — off-training = new graph realisation</option>
       </select>
       <label for="oracleSelect" id="oracleSelectLabel" style="margin-left:6px;display:none;">Oracle source:</label>
       <select id="oracleSelect" onchange="onOracleChange()" style="min-width:190px;display:none;">
