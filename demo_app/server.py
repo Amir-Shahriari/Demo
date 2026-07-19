@@ -17,7 +17,6 @@ import json
 import math
 import pathlib
 import time
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -480,9 +479,10 @@ def _load_one_scenario(
     Pure w.r.t. module-level state: reads only its arguments plus the
     read-only path constants (_DEMO_AGENTS_DIR, _TRACES_ROOT, _ORACLE_SEED),
     and mutates no module-level dict/list. Each scenario builds its own
-    DynamicGraph (seeded independently) and its own GNNDQN instances, so this
-    is safe to call concurrently for different scenarios — see the
-    scenario-independence note in the lifespan docstring.
+    DynamicGraph (seeded independently) and its own GNNDQN instances. Called
+    sequentially, one scenario at a time, by lifespan() below - see that
+    function's docstring for why this stays sequential rather than running
+    scenarios concurrently.
 
     Returns a dict of everything the caller should fold into the module-level
     caches, or None if the scenario's checkpoints are missing (mirrors the
@@ -620,19 +620,14 @@ async def lifespan(app: FastAPI):
     """Load all agents and precompute wire-format responses at startup.
 
     Each scenario's computation (graph rebuild, checkpoint load, rollouts,
-    oracle-arm rollouts) is independent of every other scenario: each builds
-    its own `DynamicGraph` seeded from its own `grid_seed` via an
-    instance-local `np.random.Generator` (not global RNG state), and its own
-    `GNNDQN` instances whose weights are loaded from per-scenario checkpoint
-    files and immediately overwrite whatever the constructor's `seed=0`
-    initialized. Inference runs greedy (`epsilon=0.0`) in `eval()` mode, so
-    it's deterministic and touches no shared mutable state. The only shared
-    state is the four module-level dicts/list below, which are populated
-    strictly sequentially in the reassembly loop after all scenarios have
-    finished computing — safe, no concurrent writes. This makes it safe to
-    run `_load_one_scenario` concurrently across scenarios via a
-    ThreadPoolExecutor: the result is byte-identical to the old sequential
-    loop, just computed faster.
+    oracle-arm rollouts) is independent of every other scenario, but is run
+    sequentially, one scenario at a time: PyTorch's CPU intra-op thread pool
+    already parallelizes each GNNDQN forward pass internally, so running
+    multiple scenarios concurrently (e.g. via a ThreadPoolExecutor) causes
+    CPU thread oversubscription and contention rather than a speedup - this
+    was tried and measured to make startup slower, not faster. Reassembly
+    into the four module-level caches happens inline as each scenario
+    finishes.
     """
     global _SANDBOX_CELLS
 
@@ -648,16 +643,10 @@ async def lifespan(app: FastAPI):
         for scale_key, scale_entry in manifest.items()
         for sc_idx, scenario in enumerate(scale_entry["scenarios"])
     ]
-    print(f"[startup] Loading {len(jobs)} scenarios across {len(manifest)} scales (parallel)...")
-    with ThreadPoolExecutor(max_workers=min(8, len(jobs))) as pool:
-        results = list(pool.map(
-            lambda job: _load_one_scenario(*job, device=device), jobs,
-        ))
+    print(f"[startup] Loading {len(jobs)} scenarios across {len(manifest)} scales...")
 
-    # Reassembly: strictly sequential, in job order (pool.map preserves input
-    # order regardless of completion order), so _CELL_SUMMARIES ends up in
-    # the same order as the old sequential loop produced it.
-    for r in results:
+    for job in jobs:
+        r = _load_one_scenario(*job, device=device)
         if r is None:
             continue
         cell_id = r["cell_id"]
