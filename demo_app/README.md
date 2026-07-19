@@ -18,8 +18,11 @@ cd "Demo - Copy"
 uv run python -m demo_app.server
 ```
 
-**Startup time: ~60 seconds.** Watch the terminal — it prints progress for each of the
-10 scenarios. Wait for `All startup tasks complete. Server ready.` before opening the browser.
+**Startup time: ~17-18 seconds** (measured sequential startup on a CPU-only-capable
+dev machine — see root `README.md` for the measurement and why an earlier
+parallelization attempt was reverted). Watch the terminal — it prints progress for
+each of the 10 scenarios. Wait for `All startup tasks complete. Server ready.` before
+opening the browser.
 
 ---
 
@@ -53,7 +56,11 @@ Navigate to: **http://127.0.0.1:8765**
 | Win rate (warm beats cold, 50×50 1x) | 21 / 25 cells |
 | Mean warm cost ratio (25×25) | 4.42× Dijkstra |
 
-Run `uv run python verify_demo_claims.py` to re-verify all 17 claims from the sweep JSON files.
+Run `uv run python verify_demo_claims.py` to re-verify all claims (26 checks as of the
+current gate, spanning both grid scales, both compute tiers, the source ablation across
+all three arms, and the fleet benchmark) from the sweep JSON files and the ablation log.
+Note the fleet-throughput checks (A*/GNN timing, 138.5×) are not claims made by the
+current ICDM demo paper — they're carried over from the thesis's fleet benchmark.
 
 ---
 

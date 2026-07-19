@@ -80,12 +80,21 @@ Full training/eval provenance and seeds: `scripts/run_multi_seed_warm_vs_cold.py
 
 ## Trained artifacts
 
-`runs/agents_v1_long/` (committed) holds the 16 V1 long-train (4x compute,
-40-iteration) checkpoints behind `runs/v1_long_train_subset_results.json`.
-Their entry point is `scripts/run_v1_long_train.py` — a documented recreation
-of the lost original, validated to reproduce the recorded evaluation exactly
-(e.g. cell 7/seed2029167941_s3: cost 579.2011531065497, reach=True) via:
+`runs/agents_v1_long/` holds the 16 V1 long-train (4x compute, 40-iteration)
+checkpoints behind `runs/v1_long_train_subset_results.json`. **Neither is
+committed to git** (both are gitignored, matched by `runs/*`) and neither is
+present in this working tree right now — this section documents a prior local
+validation, not something a fresh clone can currently reproduce. Their entry
+point is `scripts/run_v1_long_train.py` — a documented recreation of the lost
+original, validated (when the checkpoints were present locally) to reproduce
+the recorded evaluation exactly (e.g. cell 7/seed2029167941_s3: cost
+579.2011531065497, reach=True) via:
 
 ```bash
 uv run python scripts/run_v1_long_train.py --eval-only 7/seed2029167941_s3 --device cpu
 ```
+
+If you need this to be reproducible on a fresh clone, either commit
+`runs/agents_v1_long/` and `runs/v1_long_train_subset_results.json` (un-ignore
+them the same way the curated `runs/` subset was force-added earlier in this
+project), or drop this section until they are.
