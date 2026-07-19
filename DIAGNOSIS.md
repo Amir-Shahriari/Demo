@@ -90,11 +90,11 @@ This matches `CLAIMS_AUDIT.md`'s own prior finding (claim 31 / prioritized fix-l
 
 Not applicable in the form requested (there is no "(50x50, 4x)" state dict to load — see above), but the identity claim can be stated precisely: since `perturb`/`oracle_arm`/`cell_id` are the only fields the request ever carries and the checkpoint path is a pure function of `cell_id` alone (`demo_agents/manifest.json` → one `warm`/`cold` filename per `cell_id`), **any two requests with the same `cell_id` are provably guaranteed to load the identical file**, regardless of `speedSelect`'s value — this is true by construction of the code, not something that needs a runtime hash comparison to establish (the code path literally cannot vary the loaded file based on a value it never reads).
 
-### FIXABLE (per your conditional)
+### FIXABLE (per your conditional) — APPLIED, commit `10a1f13`
 
-This is neither "a missing-file silent fallback" nor "a plumbing bug with a dropped parameter" — it's an absent feature confused with an unrelated, working one. Applying your own fallback logic: since there's no silent fallback occurring, the honest fix is to remove the label collision, not add a fallback message for a feature that was never wired to exist. **Not fixed automatically** — recommend one of:
-- Rename `speedSelect`'s options to `1× speed` / `4× speed` / `Instant` so it can't be misread as a tier control, **or**
-- If you actually want a real 50×50 4×-tier demo option, it requires new training-and-checkpoint-saving work (retraining is out of this investigation's scope and would need `scripts/run_sweep_50x50.py` modified to call `torch.save`, which is a training/eval-logic change your instructions explicitly forbid me from making without your sign-off).
+This is neither "a missing-file silent fallback" nor "a plumbing bug with a dropped parameter" — it's an absent feature confused with an unrelated, working one. Applying your own fallback logic: since there's no silent fallback occurring, the honest fix is to remove the label collision, not add a fallback message for a feature that was never wired to exist. **Fixed:** added an explicit `<label for="speedSelect">Speed:</label>` (previously the control had no label at all) and a `title` tooltip reading *"Animation playback speed only — does not change which checkpoint, scenario, or training tier is loaded."* (`demo_app/static/index.html:395-396`). Option text (`1×`/`4×`/`Instant`) left unchanged since the new adjacent label now disambiguates it.
+
+A real 50×50 4×-tier demo option was **not** built — it requires new training-and-checkpoint-saving work (`scripts/run_sweep_50x50.py` would need `torch.save` added, a training/eval-logic change outside this investigation's authorization). Per your reply: optional future polish, not committed here.
 
 **Files you'd need to supply from your full local `runs/`:** none exist to supply — confirmed via the full-repo `find`/`grep` above that no 50×50 4×-tier weights were ever produced, in your local tree or otherwise. There is nothing to copy.
 
@@ -181,13 +181,14 @@ s3 Low(0.5x): dijk_cost=13.559 warm(reached=True, steps=180, ratio=263.95)  cold
 
 Checked and ruled out per your explicit list: node-feature coordinate normalization (`src/qwarm/env/pyg_adapter.py:49-53`) uses only the grid's min/max coordinates, identical regardless of `deactivate_prob` (grid dimensions never change) — not a normalization bug. Wrong-graph-passed and stale-Dijkstra already ruled out above (1c).
 
-### FIXABLE — UI honesty (no logic changed)
+### FIXABLE — UI honesty (no logic changed) — APPLIED, commit `10a1f13`
 
-Current label (`demo_app/static/index.html:384`): `<option value="2.0">High (2×  edge-fail prob)</option>` implies a mild, controlled scaling. Based on the actual semantics established above, drafted replacement wording:
+Original label implied a mild, controlled scaling. **Fixed, three places, `demo_app/static/index.html`:**
+1. The control's own `<label>` (line 380): `Perturbation:` → `OOD stress test:` — the out-of-distribution nature is now explicit in the label itself, not only in the warning text, per your instruction.
+2. The `<select>`'s option text (lines 382-384): `Training level (paper)` / `Low (0.5× edge-fail prob)` / `High (2× edge-fail prob)` → `Training level (paper numbers apply)` / `Low — fresh OOD realisation (0.5× edge-fail)` / `High — fresh OOD realisation (2× edge-fail)`. Also added a `title` tooltip on the `<select>` spelling out the "fresh realisation, not a mild variation" distinction.
+3. The warning banner (`#reachOodNote`, lines 407-411) — replaced with the drafted wording verbatim: *"New perturbation realisation — same trained agent, but the graph's edge/node state has been redrawn from scratch at a different failure rate (not a small increase/decrease over training). Expect both agents to be substantially out-of-distribution here; the paper's reach/ratio numbers apply only at Training level."*
 
-> **"New perturbation realisation — same trained agent, but the graph's edge/node state has been redrawn from scratch at a different failure rate (not a small increase/decrease over training). Expect both agents to be substantially out-of-distribution here; the paper's reach/ratio numbers apply only at Training level."**
-
-Not applied to the file — flagging for your review since it's a user-facing claim about what the paper's numbers do and don't cover; tell me if you want it applied verbatim or edited, and I'll commit it as its own change.
+No JS logic touched — `onPerturbChange()`'s `v === 1.0` check and the underlying `value="1.0"/"0.5"/"2.0"` attributes are unchanged, so behavior is identical; only the text a user reads changed.
 
 ---
 
@@ -252,6 +253,62 @@ One relevant side-finding, not directly asked but load-bearing for interpreting 
 > *The Dijkstra reference cost reported alongside each within-trajectory (realtime) perturbation result is computed once, on the graph's initial pre-rollout state, before any mid-episode perturbation is applied, and this single value is reused as the denominator across all perturbation frequencies and library conditions evaluated for that cell (`scripts/run_v3_realtime_eval.py:221-228`). It is not recomputed after perturbation events and does not represent a replanning-aware optimum. Separately, this reference is computed via a cost oracle (`ClassicalDijkstra`) that includes path-length and node-degree penalty terms not present in the cost function the agent's own realised trajectory is scored under, so the reported ratio is not a like-for-like comparison in two respects. Empirically, on the 6 evaluated cells, a replanning-Dijkstra strategy running under the same realtime perturbation schedule completes its route before enough steps elapse for perturbation events to materially affect it — so on this dataset the reported ratios are attributable primarily to the evaluated agent's own path inefficiency under out-of-distribution mid-route perturbation, rather than to the timing of the Dijkstra reference; this should not be read as a general guarantee for datasets with longer optimal paths or more frequent perturbation.*
 
 **Demo parity check:** the demo (`demo_app/`) has **no within-trajectory perturbation feature at all** — grepped `demo_app/` for `realtime_perturb`/`PathfindingEnv`: zero matches. Every demo rollout (`_rollout`/`_rollout_blocked`, `demo_app/server.py`) runs start-to-finish on one fixed, already-perturbed `DynamicGraph` snapshot; nothing changes mid-episode. **The demo does not share this ambiguity** — its Dijkstra reference and both agents' rollouts always evaluate the same static graph for the whole episode (already established in Investigation 2, point 1c). The demo's *own* denominator concern is the different one covered in Investigation 2 (which perturbation *level*, not *timing*, produced the graph).
+
+### 4 — Follow-up: the cost-formula mismatch, quantified (requested expansion)
+
+**Both formulas, quoted in full.**
+
+The agent's realised trajectory cost is accrued one hop at a time inside `PathfindingEnv.step`:
+
+`src/qwarm/env/pathfinding_env.py:122-126`
+```python
+dist = edge_data["distance"]
+t_val = edge_data["time"]
+node_penalty = self.nodes[action]["node_penalty"]
+step_cost = dist + 0.1 * t_val + node_penalty
+reward = -step_cost
+```
+`run_episode`'s `total_cost` (`scripts/run_v3_realtime_eval.py:176-182`) is reconstructed straight from the summed reward — i.e. **exactly** `Σ (distance + 0.1·time + node_penalty)` over the hops actually taken, nothing else.
+
+The Dijkstra reference is computed by a different function, `ClassicalDijkstra.find_optimized_route` (`src/qwarm/oracles/classical_dijkstra.py:40-51`), which calls `calculate_cost` (`src/qwarm/oracles/_cost.py:4-24`):
+```python
+def calculate_cost(distance, travel_time, quantum_value=0.0, previous_cost=0.0,
+                    path_length=1, degree=1, node_penalty=0.0,
+                    diversity_scale=1.0, congestion_scale=1.0) -> float:
+    quantum_scale_factor = 5.0
+    step_cost = (
+        distance + 0.1 * travel_time
+        + (quantum_scale_factor * quantum_value)   # always 0.0 here — ClassicalDijkstra never sets quantum_value
+        + node_penalty
+    )
+    diversity_penalty = diversity_scale * (path_length * 0.05)     # NEW — not in the agent's formula
+    congestion_penalty = congestion_scale * (degree * 0.1)         # NEW — not in the agent's formula
+    return previous_cost + step_cost + diversity_penalty + congestion_penalty
+```
+`_dijkstra_cost` (`scripts/run_v3_realtime_eval.py:71-74`) calls `find_optimized_route(src, dst)` with no `diversity_scale`/`congestion_scale` override, so both default to `1.0` — the two extra terms are always active at full weight.
+
+**Which components differ:** `distance`, the `0.1×` time weight, and `node_penalty` are identical in both formulas — those are not the issue. The difference is exactly two additive terms present **only** in the Dijkstra reference: `path_length × 0.05` (grows every hop, accumulates across the whole path) and `degree × 0.1` (the arriving node's connectivity, added at every hop). Both terms are strictly non-negative, so for any given path, `ClassicalDijkstra`'s reported cost is **provably ≥** the same path's cost under the agent's formula — this is a one-directional bias, not noise.
+
+**Direction and magnitude, measured on the 6 cells** (recomputed both formulas on each cell's bit-identical initial graph, `freq=30 cond=A`, the same records already used above):
+
+| cell | Dijkstra (complex, stored) | Dijkstra (agent-comparable, simple formula) | inflation | reported ratio | corrected ratio (agent_cost ÷ simple Dijkstra) | Δ |
+|---|---|---|---|---|---|---|
+| 0 | 50.3202 | 45.4702 | +10.7% | 35.169 | 38.921 | +10.7% |
+| 1 | 42.7092 | 37.2592 | +14.6% | 20.744 | 23.779 | +14.6% |
+| 2 | 39.6958 | 34.3346 | +15.6% | 15.353 | 17.750 | +15.6% |
+| 3 | 51.8789 | 46.9289 | +10.5% | 1.400 | 1.548 | +10.5% |
+| 4 | 39.9784 | 31.7784 | +25.8% | 7.244 | 9.113 | +25.8% |
+| 5 | 43.2087 | 39.3087 | +9.9% | 11.309 | 12.432 | +9.9% |
+
+**Mean inflation: +14.5%, range +9.9% to +25.8%** (larger on cells with longer optimal paths — `path_length × 0.05` accumulates over more hops — cell 4's optimal path is 8 hops, the longest of the six, and shows the largest bias).
+
+**Direction of the effect on the reported ratios: understated, not overstated.** Since the inflated term sits in the *denominator* of `ratio = total_cost / dijkstra_cost`, every reported realtime ratio in this experiment is **smaller** than it would be if the reference used the same units as the agent's own cost — i.e. the true optimality gap is *larger* than what's currently reported, by roughly the same 10–26% shown above. This is the opposite direction from Investigation 3's timing question (which, empirically, turned out not to matter much on this dataset) — the formula mismatch is a real, separate, and non-trivial effect on these numbers.
+
+**Does the thesis need a caveat sentence? Yes.** A systematic ~10–26% (mean ~15%) understatement of the optimality gap, in one consistent direction, on numbers stated to two decimal places (11.8–15.2×) is large enough to matter to a careful reader, and it is fully mechanical (two formulas doing different things), not a judgment call. Suggested caveat, drafted, not yet inserted anywhere:
+
+> *The Dijkstra reference cost above is computed under a cost oracle that additionally includes path-length and node-degree penalty terms not present in the cost function the agent's realised trajectory is measured under; on the six evaluated cells this makes the reference 10–26% (mean ~15%) higher than a like-for-like comparison would show, so the reported ratios understate rather than overstate the agent's optimality gap under realtime perturbation.*
+
+This is a diagnosis only — no numbers in any committed artefact were changed to produce this table; it is a fresh, independent recomputation from the same stored records plus a reconstructed initial graph (verified exact against the stored `dijkstra_cost`, see Investigation 3 §2 above).
 
 ---
 
