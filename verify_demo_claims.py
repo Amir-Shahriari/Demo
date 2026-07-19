@@ -7,6 +7,7 @@ Exit code: 0 if all pass, 1 if any fail.
 
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -17,6 +18,16 @@ SWEEP_50_4X = ROOT / "runs" / "sweep_50x50" / "sweep_v1_50x50_4x.json"
 FLEET = ROOT / "runs" / "fleet_1779277545_seed42" / "fleet_results.json"
 REACHABILITY_AUDIT = ROOT / "runs" / "eval_reachability_audit.json"
 ABLATION_PARTIAL = ROOT / "runs" / "demo_source_ablation_partial.json"
+ABLATION_LOG = ROOT / "runs" / "demo_source_ablation.log"
+
+# Known-unsolvable 25x25 cell (destination node deactivated by perturbation) —
+# the single expected exclusion when checking "reach over solvable cells".
+KNOWN_UNSOLVABLE_25X25 = "seed518677876_s1"
+
+_ABLATION_RUN_RE = re.compile(
+    r"\[\s*\d+/50\]\s+(classical_only|quantum_only)\s+seed=(\d+)\s+(\S+)->(\S+)"
+)
+_ABLATION_RESULT_RE = re.compile(r"cost=(\S+)\s+strict=(True|False)")
 
 
 def load_json(path: Path):
@@ -105,22 +116,146 @@ def check_time(label, got, expected, rel_tol, unit, results):
         results.append(f"{label}: got={got:.4f}, expected={expected:.4f}")
 
 
-def check_ablation_subset_reach(rows, arm, expected_n, results):
-    """Check that every recorded row for `arm` in the ablation partial results is strict=True.
+def parse_ablation_log(log_path, results):
+    """Parse runs/demo_source_ablation.log into per-run records.
 
-    NOTE: this checks the cells that were actually trained for this arm (expected_n of them),
-    not full 24/24 coverage — classical_only/quantum_only were never trained on all 24
-    solvable 25x25 cells (see CLAIMS_AUDIT.md fix-list item 3). Do not widen this without
-    new training data.
+    Full committed log of all 50 ablation training runs (25 classical_only +
+    25 quantum_only), each an independently-run cell. Log format, one run =
+    two lines:
+        [ 12/50] classical_only seed=2024 Node_623->Node_50
+                cost=inf strict=False  (185s)
+
+    Fails loudly into `results` (gate FAIL) rather than silently on any parse
+    drift: a missing result line after a run header, or a record count other
+    than the expected 50, is reported as a failure rather than skipped.
+    """
+    lines = log_path.read_text().splitlines()
+    records = []
+    parse_failures = []
+    for i, line in enumerate(lines):
+        m = _ABLATION_RUN_RE.search(line)
+        if not m:
+            continue
+        arm, seed, src, dst = m.groups()
+        result_line = lines[i + 1] if i + 1 < len(lines) else None
+        rm = _ABLATION_RESULT_RE.search(result_line) if result_line is not None else None
+        if rm is None:
+            parse_failures.append(f"no cost=/strict= line found after: {line!r}")
+            continue
+        records.append({
+            "arm": arm, "seed": int(seed), "source": src, "destination": dst,
+            "strict": rm.group(2) == "True",
+        })
+
+    if parse_failures:
+        results.append(
+            f"ablation log parse: {len(parse_failures)} run header(s) missing a result line: {parse_failures}"
+        )
+    if len(records) != 50:
+        results.append(f"ablation log parse: expected 50 records, got {len(records)}")
+
+    return records
+
+
+def join_ablation_log_to_scenarios(log_records, sweep_25_records, results):
+    """Attach scenario_id to each log record via (seed, source, destination).
+
+    Fails loudly into `results` on any row that doesn't join against the
+    headline 25x25 sweep — a silent None scenario_id would make every
+    downstream solvable-cell check silently under-count instead of failing.
+    """
+    key_to_scenario = {
+        (r["seed"], r["source"], r["destination"]): r["scenario_id"]
+        for r in sweep_25_records
+    }
+    unmatched = []
+    for r in log_records:
+        key = (r["seed"], r["source"], r["destination"])
+        scenario_id = key_to_scenario.get(key)
+        if scenario_id is None:
+            unmatched.append(dict(r))
+        r["scenario_id"] = scenario_id
+
+    if unmatched:
+        results.append(
+            f"ablation log join: {len(unmatched)} row(s) did not match any headline-sweep "
+            f"scenario (seed, source, destination): {unmatched}"
+        )
+    return log_records
+
+
+def check_ablation_full_reach(log_records, arm, solvable_ids, results):
+    """Reach for `arm` over ALL structurally-solvable 25x25 cells, parsed from
+    the full 50-run committed log (runs/demo_source_ablation.log) — not the
+    9-row runs/demo_source_ablation_partial.json checkpoint, which only ever
+    captured a subset because the pipeline's canonical join was aborted (see
+    CLAIMS_AUDIT.md fix-list item 3 and ALIGNMENT_AUDIT.md row A6-ii).
+
+    Also asserts the single excluded non-solvable cell is exactly the known-
+    unsolvable cell (KNOWN_UNSOLVABLE_25X25) — if a DIFFERENT cell turns out
+    non-solvable, or more than one does, that's a real discrepancy, not
+    something to silently absorb into the denominator.
+    """
+    arm_rows = [r for r in log_records if r["arm"] == arm]
+    solvable_rows = [r for r in arm_rows if r["scenario_id"] in solvable_ids]
+    non_solvable_rows = [r for r in arm_rows if r["scenario_id"] not in solvable_ids]
+
+    den = len(solvable_rows)
+    num = sum(1 for r in solvable_rows if r["strict"])
+    expected_den = len(solvable_ids)
+
+    label = f"ablation {arm} reach / solvable (source: runs/demo_source_ablation.log, full 50-run log)"
+    mark = "PASS" if (num == expected_den and den == expected_den) else "FAIL"
+    print(f"  [{mark}] {label}: got={num}/{den}  expected={expected_den}/{expected_den}")
+    if not (num == expected_den and den == expected_den):
+        results.append(f"{label}: got={num}/{den}, expected={expected_den}/{expected_den}")
+
+    excluded_ids = {r["scenario_id"] for r in non_solvable_rows}
+    if excluded_ids != {KNOWN_UNSOLVABLE_25X25}:
+        results.append(
+            f"ablation {arm}: expected the single non-solvable excluded cell to be "
+            f"{KNOWN_UNSOLVABLE_25X25!r}, got {excluded_ids!r}"
+        )
+
+    return num, den
+
+
+def check_ablation_subset_reach(rows, log_records, arm, expected_n, results):
+    """Secondary consistency check: the 9-row partial-JSON checkpoint
+    (runs/demo_source_ablation_partial.json) must independently show
+    reach=100% over the `expected_n` cells it captured, AND every one of its
+    strict values must agree with the full 50-run log parse for the same
+    (arm, scenario_id). Two independent recordings of the same experiment
+    agreeing is stronger evidence than either alone — this check exists
+    precisely because these two artefacts were built by different code paths
+    (an incrementally-checkpointed JSON vs. a stdout log capture) and could
+    in principle have drifted from each other.
     """
     arm_rows = [r for r in rows if r.get("arm") == arm]
     n = len(arm_rows)
     reached = sum(1 for r in arm_rows if r.get("strict"))
-    label = f"ablation {arm} reach (subset of {expected_n} trained cells, NOT full 24)"
+    label = f"ablation {arm} reach (secondary check: {expected_n}-row partial-JSON checkpoint)"
     mark = "PASS" if (n == expected_n and reached == n) else "FAIL"
     print(f"  [{mark}] {label}: got={reached}/{n}  expected={expected_n}/{expected_n}")
     if not (n == expected_n and reached == n):
         results.append(f"{label}: got={reached}/{n}, expected={expected_n}/{expected_n}")
+
+    log_strict_by_scenario = {
+        (r["arm"], r["scenario_id"]): r["strict"] for r in log_records
+    }
+    disagreements = []
+    for r in arm_rows:
+        key = (arm, r.get("scenario_id"))
+        log_strict = log_strict_by_scenario.get(key)
+        if log_strict is None:
+            disagreements.append((r.get("scenario_id"), "not found in full-log parse", r.get("strict")))
+        elif log_strict != r.get("strict"):
+            disagreements.append((r.get("scenario_id"), f"log={log_strict}", f"partial_json={r.get('strict')}"))
+
+    if disagreements:
+        results.append(f"ablation {arm}: partial-JSON vs full-log disagreement: {disagreements}")
+    else:
+        print(f"  [PASS] ablation {arm}: partial-JSON strict values agree with full-log parse for all {n} rows")
 
 
 def check_solvable_reach(label, records, audit_solvable_ids, id_key, expected_num, expected_den, results):
@@ -196,11 +331,34 @@ def main():
     check_solvable_reach("25x25 warm reach / solvable", recs25, solvable_ids_25, "scenario_id", 24, 24, failures)
     check_solvable_reach("50x50 1x warm reach / solvable", recs1x, solvable_ids_50, "scenario_id", 22, 22, failures)
 
-    # ── Source ablation: reach over the cells actually trained per arm ────────
-    print("\nSource ablation (subset actually trained per arm):")
+    # ── Source ablation: full 24/24-per-arm reach, all three arms ─────────────
+    print("\nSource ablation (all three arms, full solvable-cell coverage):")
+    log_records = parse_ablation_log(ABLATION_LOG, failures)
+    log_records = join_ablation_log_to_scenarios(log_records, recs25, failures)
+
+    classical_num, classical_den = check_ablation_full_reach(
+        log_records, "classical_only", solvable_ids_25, failures)
+    quantum_num, quantum_den = check_ablation_full_reach(
+        log_records, "quantum_only", solvable_ids_25, failures)
+    check_solvable_reach(
+        "ablation full_pool reach / solvable (source: runs/sweep_phase3_final.json, "
+        "same warm arm as the headline sweep)",
+        recs25, solvable_ids_25, "scenario_id", 24, 24, failures,
+    )
+    full_pool_solvable_rows = [r for r in recs25 if r.get("scenario_id") in solvable_ids_25]
+    full_pool_num = sum(1 for r in full_pool_solvable_rows if r.get("warm_strict"))
+    full_pool_den = len(full_pool_solvable_rows)
+
+    print(
+        f"\n  Ablation summary - classical_only {classical_num}/{classical_den} solvable, "
+        f"quantum_only {quantum_num}/{quantum_den} solvable, full_pool {full_pool_num}/{full_pool_den} solvable"
+    )
+
+    # Secondary consistency check: the 9-row partial-JSON checkpoint should
+    # independently agree with the full log parse above.
     ablation_rows = load_json(ABLATION_PARTIAL)
-    check_ablation_subset_reach(ablation_rows, "classical_only", 5, failures)
-    check_ablation_subset_reach(ablation_rows, "quantum_only", 4, failures)
+    check_ablation_subset_reach(ablation_rows, log_records, "classical_only", 5, failures)
+    check_ablation_subset_reach(ablation_rows, log_records, "quantum_only", 4, failures)
 
     # ── Fleet ──────────────────────────────────────────────────────────────
     fleet = load_json(FLEET)
