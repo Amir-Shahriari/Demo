@@ -377,11 +377,11 @@
       <select id="scenSelect" onchange="onScenarioChange()">
         <option value="">Loading…</option>
       </select>
-      <label for="perturbSelect" style="margin-left:6px;">Perturbation:</label>
-      <select id="perturbSelect" onchange="onPerturbChange()" style="min-width:190px;">
-        <option value="1.0">Training level (paper)</option>
-        <option value="0.5">Low  (0.5× edge-fail prob)</option>
-        <option value="2.0">High (2×  edge-fail prob)</option>
+      <label for="perturbSelect" style="margin-left:6px;">OOD stress test:</label>
+      <select id="perturbSelect" onchange="onPerturbChange()" style="min-width:260px;" title="Training level uses the exact graph the paper's numbers are reported on. Low/High rebuild the graph from scratch at a different edge-fail rate — this is a fresh out-of-distribution realisation, not a mild variation on training.">
+        <option value="1.0">Training level (paper numbers apply)</option>
+        <option value="0.5">Low — fresh OOD realisation (0.5× edge-fail)</option>
+        <option value="2.0">High — fresh OOD realisation (2× edge-fail)</option>
       </select>
       <label for="oracleSelect" id="oracleSelectLabel" style="margin-left:6px;display:none;">Oracle source:</label>
       <select id="oracleSelect" onchange="onOracleChange()" style="min-width:190px;display:none;">
@@ -392,7 +392,8 @@
       <button class="btn primary" id="btnRun" onclick="runReach()" disabled>Load</button>
       <button class="btn" id="btnPlay" onclick="togglePlay()" disabled>▶ Play</button>
       <button class="btn" id="btnReset" onclick="resetAnim()" disabled>◀ Reset</button>
-      <select id="speedSelect" onchange="onSpeedChange()">
+      <label for="speedSelect" style="margin-left:6px;">Speed:</label>
+      <select id="speedSelect" onchange="onSpeedChange()" title="Animation playback speed only — does not change which checkpoint, scenario, or training tier is loaded.">
         <option value="200">1×</option>
         <option value="50">4×</option>
         <option value="0">Instant</option>
@@ -404,8 +405,10 @@
     </div>
 
     <div id="reachOodNote" class="warn-msg">
-      ⚠ Non-training perturbation — live rollout on graph rebuilt with modified edge-fail probability.
-      Paper numbers are valid only at the "Training level" setting.
+      ⚠ New perturbation realisation — same trained agent, but the graph's edge/node state has been
+      redrawn from scratch at a different failure rate (not a small increase/decrease over training).
+      Expect both agents to be substantially out-of-distribution here; the paper's reach/ratio numbers
+      apply only at Training level.
     </div>
 
     <div class="error-msg" id="reachError"></div>
