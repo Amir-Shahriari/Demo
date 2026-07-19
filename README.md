@@ -21,13 +21,15 @@ This installs pinned CPU-only dependencies, verifies all demo checkpoints are
 present, starts the server, and opens `http://127.0.0.1:8765` in your browser —
 a loading screen with an elapsed-time counter is shown until the server finishes
 precomputing all 10 scenarios. Demo becomes interactive within roughly 20s of
-`make demo` finishing dependency install (measured sequential startup on this
-CPU-only-capable dev machine: ~17-18s; see `.superpowers/sdd/task-12-report.md`
-and `task-12-fix-report.md`). An earlier attempt to parallelize this startup
-with a `ThreadPoolExecutor` was measured to make it *slower*, not faster (CPU
-thread oversubscription), and was reverted — the shipped code is the plain
-sequential loop. This is on top of `uv sync`'s one-time dependency-install
-time, which depends entirely on network speed and whether uv's cache is warm.
+`make demo` finishing dependency install (measured sequential startup on a
+CPU-only-capable dev machine: ~17-18s). An earlier attempt to parallelize this
+startup with a `ThreadPoolExecutor` was measured to make it *slower*, not
+faster (CPU thread oversubscription — each rollout already saturates PyTorch's
+own intra-op thread pool, so running several concurrently just adds
+contention), and was reverted — the shipped code is the plain sequential loop
+in `demo_app/server.py`'s `lifespan()`. This is on top of `uv sync`'s one-time
+dependency-install time, which depends entirely on network speed and whether
+uv's cache is warm.
 
 Works fully offline once dependencies are installed — no network calls at
 runtime (see `tests/test_offline.py`).
