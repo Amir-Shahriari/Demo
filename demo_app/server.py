@@ -17,6 +17,7 @@ import json
 import math
 import pathlib
 import time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from typing import Any
 
@@ -466,9 +467,173 @@ def _build_wire_format(
 # Startup / lifespan
 # ---------------------------------------------------------------------------
 
+def _load_one_scenario(
+    scale_key: str,
+    scale_entry: dict,
+    sc_idx: int,
+    scenario: dict,
+    device: torch.device,
+) -> dict | None:
+    """Compute everything for one manifest scenario: graph rebuild, checkpoint
+    loading, rollouts, and (for solvable 25x25 cells) oracle-arm rollouts.
+
+    Pure w.r.t. module-level state: reads only its arguments plus the
+    read-only path constants (_DEMO_AGENTS_DIR, _TRACES_ROOT, _ORACLE_SEED),
+    and mutates no module-level dict/list. Each scenario builds its own
+    DynamicGraph (seeded independently) and its own GNNDQN instances, so this
+    is safe to call concurrently for different scenarios — see the
+    scenario-independence note in the lifespan docstring.
+
+    Returns a dict of everything the caller should fold into the module-level
+    caches, or None if the scenario's checkpoints are missing (mirrors the
+    old sequential loop's `continue`).
+    """
+    sc_seed = scenario["grid_seed"]
+    cell_id = f"{scale_key}_s{sc_idx}"
+
+    print(f"[startup] {cell_id}: rebuilding graph...", flush=True)
+    g = _rebuild_graph(scale_entry, sc_seed)
+
+    warm_pt = _DEMO_AGENTS_DIR / scenario["warm"]
+    cold_pt = _DEMO_AGENTS_DIR / scenario["cold"]
+
+    if not warm_pt.exists() or not cold_pt.exists():
+        print(f"[startup] SKIP {cell_id}: checkpoint missing ({warm_pt.name} or {cold_pt.name})")
+        return None
+
+    print(f"[startup] {cell_id}: loading agents...", flush=True)
+    warm_agent = _load_checkpoint(warm_pt, device)
+    cold_agent = _load_checkpoint(cold_pt, device)
+
+    print(f"[startup] {cell_id}: running rollouts...", flush=True)
+    wire = _build_wire_format(scale_entry, scenario, warm_agent, cold_agent, g)
+
+    # Keep all scenario agents + graphs for the sandbox tab
+    node_ids = list(g.nodes.keys())
+    idx_map = {nid: i for i, nid in enumerate(node_ids)}
+    src_id = scenario["source"]
+    dst_id = scenario["destination"]
+    sandbox_entry = {
+        "warm_agent": warm_agent,
+        "cold_agent": cold_agent,
+        "graph": g,
+        "node_ids": node_ids,
+        "idx_map": idx_map,
+        "train_src": src_id,
+        "train_dst": dst_id,
+        "train_src_idx": idx_map.get(src_id, -1),
+        "train_dst_idx": idx_map.get(dst_id, -1),
+        "scale": scale_key,
+        "scale_entry": scale_entry,
+        "scenario": scenario,
+        "grid_seed": sc_seed,
+    }
+
+    # Oracle-source mode: load classical_only + quantum_only for solvable 25×25 cells
+    oracle_agents: dict[str, "GNNDQN"] | None = None
+    oracle_cache_entries: dict[str, dict] = {}
+    oracle_available = False
+    if scale_key == "25x25" and not scenario.get("unsolvable", False):
+        sc_id = scenario["scenario_id"]  # e.g. "seed191664964_s1"
+        cell_oracle: dict[str, GNNDQN] = {"full_pool": warm_agent}
+
+        for arm in ("classical_only", "quantum_only"):
+            ck = _TRACES_ROOT / f"seed{_ORACLE_SEED}_{sc_id}" / arm / "agent.pt"
+            if ck.exists():
+                cell_oracle[arm] = _load_checkpoint(ck, device)
+                print(f"[startup] {cell_id}: oracle {arm} loaded", flush=True)
+            else:
+                print(
+                    f"[startup] {cell_id}: WARNING no oracle checkpoint for {arm} at {ck}",
+                    flush=True,
+                )
+
+        oracle_agents = cell_oracle
+
+        # Pre-build wire formats, reusing cold/dijkstra/grid from base wire
+        dijk_cost_v = wire["dijkstra"]["cost"] or 0.0
+        for arm, oagent in cell_oracle.items():
+            if arm == "full_pool":
+                oracle_cache_entries[f"{cell_id}|{arm}"] = wire
+            else:
+                ores = _rollout(oagent, g, src_id, dst_id)
+                opath = [idx_map[n] for n in ores["path"] if n in idx_map]
+                oratio = (
+                    ores["cost"] / dijk_cost_v
+                    if ores["reached"] and dijk_cost_v > 0
+                    else None
+                )
+                oracle_cache_entries[f"{cell_id}|{arm}"] = {
+                    **wire,
+                    "warm": {
+                        "path": opath,
+                        "reached": ores["reached"],
+                        "steps": ores["steps"],
+                        "cost": ores["cost"],
+                        "raw_cost": ores["raw_cost"],
+                        "cost_ratio_vs_dijkstra": oratio,
+                        "mean_latency_ms": ores["mean_latency_ms"],
+                        "encode_ms": ores["encode_ms"],
+                        "hit_step_budget": ores["hit_step_budget"],
+                    },
+                }
+
+        oracle_available = bool(cell_oracle)
+
+    dijk_cost = wire["dijkstra"]["cost"] or 0.0
+    euc_dist = scenario.get("euclidean_distance", 0.0)
+
+    summary = {
+        "cell_id": cell_id,
+        "scale": scale_key,
+        "scenario_id": scenario.get("scenario_id", cell_id),
+        "source": scenario["source"],
+        "destination": scenario["destination"],
+        "grid_seed": sc_seed,
+        "warm_reached": wire["warm"]["reached"],
+        "warm_ratio": wire["warm"]["cost_ratio_vs_dijkstra"],
+        "cold_reached": wire["cold"]["reached"],
+        "cold_ratio": wire["cold"]["cost_ratio_vs_dijkstra"],
+        "euclidean_distance": euc_dist,
+        "unsolvable": scenario.get("unsolvable", False),
+        "oracle_available": oracle_available,
+    }
+
+    print(
+        f"[startup] {cell_id}: done "
+        f"(warm_reached={wire['warm']['reached']}, cold_reached={wire['cold']['reached']})",
+        flush=True,
+    )
+
+    return {
+        "cell_id": cell_id,
+        "wire": wire,
+        "sandbox_entry": sandbox_entry,
+        "oracle_agents": oracle_agents,
+        "oracle_cache_entries": oracle_cache_entries,
+        "summary": summary,
+    }
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Load all agents and precompute wire-format responses at startup."""
+    """Load all agents and precompute wire-format responses at startup.
+
+    Each scenario's computation (graph rebuild, checkpoint load, rollouts,
+    oracle-arm rollouts) is independent of every other scenario: each builds
+    its own `DynamicGraph` seeded from its own `grid_seed` via an
+    instance-local `np.random.Generator` (not global RNG state), and its own
+    `GNNDQN` instances whose weights are loaded from per-scenario checkpoint
+    files and immediately overwrite whatever the constructor's `seed=0`
+    initialized. Inference runs greedy (`epsilon=0.0`) in `eval()` mode, so
+    it's deterministic and touches no shared mutable state. The only shared
+    state is the four module-level dicts/list below, which are populated
+    strictly sequentially in the reassembly loop after all scenarios have
+    finished computing — safe, no concurrent writes. This makes it safe to
+    run `_load_one_scenario` concurrently across scenarios via a
+    ThreadPoolExecutor: the result is byte-identical to the old sequential
+    loop, just computed faster.
+    """
     global _SANDBOX_CELLS
 
     device = resolve_device("auto")
@@ -478,140 +643,31 @@ async def lifespan(app: FastAPI):
         raise RuntimeError(f"[startup] FATAL: manifest.json not found at {_MANIFEST_PATH}")
     manifest = json.loads(_MANIFEST_PATH.read_text())
 
-    total_scenarios = sum(
-        len(scale_entry["scenarios"])
-        for scale_entry in manifest.values()
-    )
-    print(f"[startup] Loading {total_scenarios} scenarios across {len(manifest)} scales...")
+    jobs = [
+        (scale_key, scale_entry, sc_idx, scenario)
+        for scale_key, scale_entry in manifest.items()
+        for sc_idx, scenario in enumerate(scale_entry["scenarios"])
+    ]
+    print(f"[startup] Loading {len(jobs)} scenarios across {len(manifest)} scales (parallel)...")
+    with ThreadPoolExecutor(max_workers=min(8, len(jobs))) as pool:
+        results = list(pool.map(
+            lambda job: _load_one_scenario(*job, device=device), jobs,
+        ))
 
-    scenario_count = 0
-    for scale_key, scale_entry in manifest.items():
-        for sc_idx, scenario in enumerate(scale_entry["scenarios"]):
-            sc_seed = scenario["grid_seed"]
-            cell_id = f"{scale_key}_s{sc_idx}"
-
-            print(f"[startup]   [{scenario_count + 1}/{total_scenarios}] {cell_id}: rebuilding graph...", flush=True)
-
-            g = _rebuild_graph(scale_entry, sc_seed)
-
-            warm_pt = _DEMO_AGENTS_DIR / scenario["warm"]
-            cold_pt = _DEMO_AGENTS_DIR / scenario["cold"]
-
-            if not warm_pt.exists() or not cold_pt.exists():
-                print(f"[startup] SKIP {cell_id}: checkpoint missing ({warm_pt.name} or {cold_pt.name})")
-                continue
-
-            print(f"[startup]   [{scenario_count + 1}/{total_scenarios}] {cell_id}: loading agents...", flush=True)
-            warm_agent = _load_checkpoint(warm_pt, device)
-            cold_agent = _load_checkpoint(cold_pt, device)
-
-            print(f"[startup]   [{scenario_count + 1}/{total_scenarios}] {cell_id}: running rollouts...", flush=True)
-            wire = _build_wire_format(scale_entry, scenario, warm_agent, cold_agent, g)
-            _CELL_CACHE[cell_id] = wire
-
-            # Keep all scenario agents + graphs for the sandbox tab
-            node_ids = list(g.nodes.keys())
-            idx_map = {nid: i for i, nid in enumerate(node_ids)}
-            src_id = scenario["source"]
-            dst_id = scenario["destination"]
-            _SANDBOX_CELLS[cell_id] = {
-                "warm_agent": warm_agent,
-                "cold_agent": cold_agent,
-                "graph": g,
-                "node_ids": node_ids,
-                "idx_map": idx_map,
-                "train_src": src_id,
-                "train_dst": dst_id,
-                "train_src_idx": idx_map.get(src_id, -1),
-                "train_dst_idx": idx_map.get(dst_id, -1),
-                "scale": scale_key,
-                "scale_entry": scale_entry,
-                "scenario": scenario,
-                "grid_seed": sc_seed,
-            }
-
-            # Oracle-source mode: load classical_only + quantum_only for solvable 25×25 cells
-            oracle_available = False
-            if scale_key == "25x25" and not scenario.get("unsolvable", False):
-                sc_id = scenario["scenario_id"]  # e.g. "seed191664964_s1"
-                cell_oracle: dict[str, GNNDQN] = {"full_pool": warm_agent}
-
-                for arm in ("classical_only", "quantum_only"):
-                    ck = _TRACES_ROOT / f"seed{_ORACLE_SEED}_{sc_id}" / arm / "agent.pt"
-                    if ck.exists():
-                        cell_oracle[arm] = _load_checkpoint(ck, device)
-                        print(
-                            f"[startup]   [{scenario_count + 1}/{total_scenarios}] {cell_id}:"
-                            f" oracle {arm} loaded",
-                            flush=True,
-                        )
-                    else:
-                        print(
-                            f"[startup]   [{scenario_count + 1}/{total_scenarios}] {cell_id}:"
-                            f" WARNING no oracle checkpoint for {arm} at {ck}",
-                            flush=True,
-                        )
-
-                _ORACLE_AGENTS[cell_id] = cell_oracle
-
-                # Pre-build wire formats, reusing cold/dijkstra/grid from base wire
-                dijk_cost_v = wire["dijkstra"]["cost"] or 0.0
-                src_id = scenario["source"]
-                dst_id = scenario["destination"]
-                for arm, oagent in cell_oracle.items():
-                    if arm == "full_pool":
-                        _ORACLE_CACHE[f"{cell_id}|{arm}"] = wire
-                    else:
-                        ores = _rollout(oagent, g, src_id, dst_id)
-                        opath = [idx_map[n] for n in ores["path"] if n in idx_map]
-                        oratio = (
-                            ores["cost"] / dijk_cost_v
-                            if ores["reached"] and dijk_cost_v > 0
-                            else None
-                        )
-                        _ORACLE_CACHE[f"{cell_id}|{arm}"] = {
-                            **wire,
-                            "warm": {
-                                "path": opath,
-                                "reached": ores["reached"],
-                                "steps": ores["steps"],
-                                "cost": ores["cost"],
-                                "raw_cost": ores["raw_cost"],
-                                "cost_ratio_vs_dijkstra": oratio,
-                                "mean_latency_ms": ores["mean_latency_ms"],
-                                "encode_ms": ores["encode_ms"],
-                                "hit_step_budget": ores["hit_step_budget"],
-                            },
-                        }
-
-                oracle_available = bool(cell_oracle)
-
-            dijk_cost = wire["dijkstra"]["cost"] or 0.0
-            euc_dist = scenario.get("euclidean_distance", 0.0)
-
-            summary = {
-                "cell_id": cell_id,
-                "scale": scale_key,
-                "scenario_id": scenario.get("scenario_id", cell_id),
-                "source": scenario["source"],
-                "destination": scenario["destination"],
-                "grid_seed": sc_seed,
-                "warm_reached": wire["warm"]["reached"],
-                "warm_ratio": wire["warm"]["cost_ratio_vs_dijkstra"],
-                "cold_reached": wire["cold"]["reached"],
-                "cold_ratio": wire["cold"]["cost_ratio_vs_dijkstra"],
-                "euclidean_distance": euc_dist,
-                "unsolvable": scenario.get("unsolvable", False),
-                "oracle_available": oracle_available,
-            }
-            _CELL_SUMMARIES.append(summary)
-
-            scenario_count += 1
-            print(
-                f"[startup]   [{scenario_count}/{total_scenarios}] {cell_id}: done "
-                f"(warm_reached={wire['warm']['reached']}, cold_reached={wire['cold']['reached']})",
-                flush=True,
-            )
+    # Reassembly: strictly sequential, in job order (pool.map preserves input
+    # order regardless of completion order), so _CELL_SUMMARIES ends up in
+    # the same order as the old sequential loop produced it.
+    for r in results:
+        if r is None:
+            continue
+        cell_id = r["cell_id"]
+        _CELL_CACHE[cell_id] = r["wire"]
+        _SANDBOX_CELLS[cell_id] = r["sandbox_entry"]
+        if r["oracle_agents"] is not None:
+            _ORACLE_AGENTS[cell_id] = r["oracle_agents"]
+        for k, v in r["oracle_cache_entries"].items():
+            _ORACLE_CACHE[k] = v
+        _CELL_SUMMARIES.append(r["summary"])
 
     print("[startup] All startup tasks complete. Server ready.", flush=True)
 

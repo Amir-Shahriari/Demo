@@ -353,6 +353,11 @@
 </head>
 <body>
 
+<div id="startupOverlay" style="position:fixed;inset:0;background:rgba(0,0,0,0.85);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10000;font-size:16px;">
+  <div>Loading demo checkpoints and precomputing scenarios…</div>
+  <div id="startupElapsed" style="margin-top:8px;color:#aaa;">0s</div>
+</div>
+
 <header>
   <h1>GNN-DQN Warm-Start Pathfinding</h1>
   <span class="subtitle">ICDM 2026 Demo</span>
@@ -625,24 +630,36 @@ function switchTab(name) {
    ================================================================ */
 window.addEventListener('DOMContentLoaded', async () => {
   initAllCanvases();
-  await loadCells();
+  await waitForServerReady();
+  document.getElementById('startupOverlay').style.display = 'none';
 });
 
-async function loadCells() {
-  try {
-    const res = await fetch('/cells');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    _cells = await res.json();
-    populateSelector();
-    populateCellsTable();
-    // Auto-select 25x25_s1 if present
-    const sel = document.getElementById('scenSelect');
-    const prefer = _cells.findIndex(c => c.cell_id === '25x25_s1');
-    if (prefer >= 0) sel.selectedIndex = prefer;
-    document.getElementById('btnRun').disabled = false;
-    _updateOracleVisibility();
-  } catch(e) {
-    showError('reachError', 'Failed to load cells: ' + e.message);
+async function waitForServerReady() {
+  const startedAt = Date.now();
+  const elapsedEl = document.getElementById('startupElapsed');
+  const tick = () => { elapsedEl.textContent = Math.floor((Date.now() - startedAt) / 1000) + 's'; };
+  const ticker = setInterval(tick, 500);
+  while (true) {
+    try {
+      const res = await fetch('/cells');
+      if (res.ok) {
+        const data = await res.json();
+        if (data.length > 0) {
+          clearInterval(ticker);
+          _cells = data;
+          populateSelector();
+          populateCellsTable();
+          // Auto-select 25x25_s1 if present
+          const sel = document.getElementById('scenSelect');
+          const prefer = _cells.findIndex(c => c.cell_id === '25x25_s1');
+          if (prefer >= 0) sel.selectedIndex = prefer;
+          document.getElementById('btnRun').disabled = false;
+          _updateOracleVisibility();
+          return;
+        }
+      }
+    } catch (e) { /* server not up yet, or still in lifespan startup — keep polling */ }
+    await new Promise(r => setTimeout(r, 500));
   }
 }
 
