@@ -64,6 +64,7 @@ in `runs/` (no retraining) and fails loudly if anything diverges:
 | 24/24 and 22/22 reach over structurally-solvable cells | `runs/eval_reachability_audit.json` |
 | Source-ablation reach (classical_only/quantum_only/full-pool) | `runs/demo_source_ablation_partial.json`, `runs/sweep_phase3_traced.json` — covers only the cells actually trained per arm (5/24 and 4/24 of the solvable 25×25 cells for classical_only/quantum_only respectively, all reached); this is not full 24/24 coverage — see `CLAIMS_AUDIT.md` claim 10 and the `check_ablation_subset_reach` docstring in `verify_demo_claims.py` for the exact caveat |
 | Fleet throughput (138×) | `runs/fleet_1779277545_seed42/fleet_results.json` |
+| Reward-shaping control (demonstration-free λ-sweep, 5 arms) | `scripts/run_shaping_control.py`, `runs/shaping_control/{lambda_*.json,aggregate.json}` — range claim over all five arms, not a single "best arm" number; see `SHAPING_HUNT.md` for why this experiment had no prior artefact before 2026-07-20 |
 
 Full training/eval provenance and seeds: `scripts/run_multi_seed_warm_vs_cold.py`
 (25×25) and `scripts/run_sweep_50x50.py` (50×50), outer seeds
