@@ -51,6 +51,7 @@ def train_gnn_dqn(
     pre_seed_n_states: int = 10,
     pre_seed_k_paths: int = 5,
     gamma: float = 0.95,
+    env_kwargs: "dict | None" = None,
 ) -> dict:
     """Train a GNNDQN agent with mixed expert+online batches.
 
@@ -163,7 +164,8 @@ def train_gnn_dqn(
         for _ in range(episodes_per_iteration):
             for src, dst in queries:
                 env = env_class(
-                    dyn_graph.graph, dyn_graph.nodes, src, dst, max_steps=400
+                    dyn_graph.graph, dyn_graph.nodes, src, dst, max_steps=400,
+                    **(env_kwargs or {}),
                 )
                 state = env.reset()
                 done = False
