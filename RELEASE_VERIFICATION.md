@@ -7,23 +7,43 @@
 > and per-cell result artefacts are released as an accompanying
 > reproducibility package."
 
-**Status: TRUE as of commit `9c4ed95` on `origin/main`.** Verified below, not asserted.
+**Status: TRUE as of commit `d6d1fb1` on `origin/main`.** Verified below, not asserted.
 
 ---
 
 ## What happened
 
-`C:\Users\amirh\Desktop\Demo - Copy` (39 → 43 commits after this session) was
-made the single canonical source and force-pushed to replace
+`C:\Users\amirh\Desktop\Demo - Copy` (42 commits) was made the single
+canonical source and force-pushed to replace
 `https://github.com/Amir-Shahriari/demo`'s previous history, which contained
 only the live demo app (no sweep scripts, seeds, or result artefacts — see
 `ALIGNMENT_AUDIT.md` row A9-ii and `CLAIMS_AUDIT.md` fix-list item 1, both of
 which flagged this gap before this session).
 
-The previous public history (4 commits, tip `0829336a`, "demo-app-only") was
-**not deleted** — it's preserved at tag
+The previous public history (4 commits, original tip `0829336a`, "demo-app-only")
+was **not deleted** — it's preserved at tag
 [`legacy-demo-only-2026-07-20`](https://github.com/Amir-Shahriari/demo/releases/tag/legacy-demo-only-2026-07-20)
 for recoverability.
+
+## Attribution cleanup (post-push)
+
+After the initial push, all Claude/Anthropic tool attribution was stripped
+from the history via `git-filter-repo` (author/committer identities were
+already `Amir Hossein Shahriari <amirhossein.shahriari@yahoo.com>` on every
+commit; only 9 `Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>`
+message trailers and one internal working-prompt file needed removal —
+`docs/build_versioning/BUILD_V2_CLAUDE_CODE_PROMPT.md`, purged from all
+history, not just the tip). Verified zero `claude`/`anthropic` hits across
+every commit message and file content (except the intentionally-kept
+`.gitignore`'s `.claude/` rule and `SHAPING_HUNT.md`'s WSL directory-listing
+mention, neither of which is attribution). Commit count unchanged (42 before
+and after); tree contents diffed against the pre-rewrite tip and confirmed
+identical except the three files touched by the tip-level attribution
+cleanup itself. The `legacy-demo-only-2026-07-20` tag's target hash changed
+(`0829336a` → `c6bd89a`) purely as a side effect of GPG-signature stripping
+on those GitHub-web-signed commits — tree content there is byte-identical,
+verified — and was re-pushed to match. Full audit trail in the conversation
+history; this is a summary.
 
 ## Pre-push fixes applied this session
 
@@ -112,7 +132,7 @@ confirm whether it's a one-time propagation issue.
    a description/topics for discoverability now that the repo has real
    content.
 3. **Tagged release `v1.0-icdm`** — not created. Your call whether to cut
-   one for the submission; the current tip is `9c4ed95`.
+   one for the submission; the current tip is `d6d1fb1`.
 4. **`test_warm_outperforms_cold_on_smoke_grid`** — did not block this push
    (correctly, since it's excluded from CI's `-m "not slow"` path and is a
    pre-existing issue unrelated to the reproducibility-package work).
