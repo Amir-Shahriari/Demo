@@ -42,7 +42,11 @@ Output:
     selection, and exact binomial McNemar tests (paired on seed+scenario_id,
     same test variant CLAIMS_AUDIT.md / ALIGNMENT_AUDIT.md used for the paper's
     other McNemar claim) against the stored warm (24/25) and cold (13/25) arms
-    in runs/sweep_phase3_final.json.
+    in runs/sweep_phase3_final.json, plus a "provenance" block (torch version,
+    device, platform, python version, git tip hash) so the artefact
+    self-documents the environment it was produced in — relevant because the
+    stored warm/cold reference was produced under a different environment
+    (torch 2.11+cu128 GPU vs whatever this run used).
 """
 from __future__ import annotations
 
@@ -67,6 +71,39 @@ from qwarm.utils.seeding import set_global_seed
 ROOT = pathlib.Path(__file__).parent.parent
 OUT_DIR = ROOT / "runs" / "shaping_control"
 SWEEP_25 = ROOT / "runs" / "sweep_phase3_final.json"
+
+
+def _provenance() -> dict:
+    """Environment fingerprint so the aggregate self-documents what produced
+    it — the stored warm/cold reference was produced under torch 2.11+cu128
+    GPU; this script runs under whatever's currently installed, which may
+    differ (see the 2026-07-20 env-parity check referenced in the wall-clock
+    estimate below)."""
+    import platform
+    import subprocess
+
+    try:
+        git_tip = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=str(ROOT), text=True,
+        ).strip()
+    except Exception:
+        git_tip = None
+
+    try:
+        import torch
+        torch_version = torch.__version__
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    except Exception:
+        torch_version = None
+        device = None
+
+    return {
+        "torch_version": torch_version,
+        "device": device,
+        "platform": platform.platform(),
+        "python_version": platform.python_version(),
+        "git_tip": git_tip,
+    }
 
 # Byte-identical to scripts/run_multi_seed_warm_vs_cold.py's smoke config,
 # so shaping-arm cells are trained/evaluated under the same conditions as
@@ -209,6 +246,7 @@ def build_aggregate(by_lambda: dict[float, list[dict]]) -> dict:
         "warm_reach_reference": sum(1 for r in stored.values() if r.get("warm_strict")),
         "cold_reach_reference": sum(1 for r in stored.values() if r.get("cold_strict")),
         "n_cells_reference": len(stored),
+        "provenance": _provenance(),
     }
 
 
@@ -228,24 +266,29 @@ def main() -> None:
     n_runs = n_cells * len(args.lambda_values)
 
     # Demonstration-free training (oracles=[], expert_ratio=0.0) matches the
-    # cold arm's config exactly, so the cold arm's recorded per-cell training
-    # time is the right basis for the estimate (not warm's, which pays for
-    # oracle pre-seeding this arm never does).
-    per_cell_s = None
-    if SWEEP_25.exists():
-        stored = json.loads(SWEEP_25.read_text())
-        cold_times = [r["cold_train_s"] for r in stored if r.get("cold_train_s") is not None]
-        if cold_times:
-            per_cell_s = sum(cold_times) / len(cold_times)
+    # cold arm's config exactly. The stored sweep's cold_train_s average
+    # (162s/cell, on the original torch 2.11+cu128 GPU env) is NOT used here:
+    # a same-environment env-parity check (2026-07-20, this repo's torch
+    # 2.13 CPU env, 3 cells) observed cold-arm training at 36-38s/cell —
+    # 4-4.5x faster, plausibly because this small (hidden_dim=64) model's
+    # per-batch GPU kernel-launch overhead outweighs any GPU throughput
+    # advantage, so CPU wins for a workload this small. That check is n=3,
+    # not part of this repo's committed artefacts (throwaway diagnostic),
+    # and does not include the shaping term's own per-step overhead
+    # (lambda_shape * (d_prev - d_next), a small dict lookup + arithmetic
+    # per env.step() — expected negligible, but unmeasured at production
+    # scale). Treat this estimate as directional, not a committed number.
+    OBSERVED_COLD_TRAIN_S = [38, 37, 36]  # 2026-07-20 env-parity check, n=3
+    per_cell_s = sum(OBSERVED_COLD_TRAIN_S) / len(OBSERVED_COLD_TRAIN_S)
 
     print(f"Shaping control: {len(args.lambda_values)} arms x {n_cells} cells = {n_runs} runs")
-    if per_cell_s is not None:
-        total_s = per_cell_s * n_runs
-        print(f"Estimated wall-clock (serial, based on {len(cold_times)} recorded "
-              f"cold-arm training times in {SWEEP_25.name}, mean={per_cell_s:.0f}s/cell): "
-              f"{total_s/3600:.1f} h")
-    else:
-        print(f"No {SWEEP_25} found — cannot estimate from historical cold-arm timings.")
+    total_s = per_cell_s * n_runs
+    print(f"Estimated wall-clock (serial, based on tonight's n=3 env-parity check, "
+          f"NOT the stored sweep's 162s/cell historical average, mean={per_cell_s:.0f}s/cell "
+          f"observed cold-arm training time in this torch 2.13 CPU env): "
+          f"{total_s/3600:.1f} h")
+    print("  Caveat: n=3 extrapolation; shaping-term per-step overhead not measured "
+          "and not included in this estimate.")
 
     if not args.train:
         print("\nNOT launching training (pass --train to actually run this on the GPU machine).")
