@@ -4,7 +4,7 @@
 
 **Started:** 2026-05-21
 **Completed:** 2026-05-21
-**Implemented by:** Claude Code (instructed by Amir)
+**Implemented by:** Amir Hossein Shahriari
 **Project folder:** `C:\Users\amirh\Desktop\myproject2`
 
 ---

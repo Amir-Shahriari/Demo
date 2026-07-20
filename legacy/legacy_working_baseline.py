@@ -2,7 +2,7 @@
 Legacy working baseline — the user's prior notebook, saved verbatim.
 
 This is the reference implementation that empirically produced clean warm-start
-gains on a synthetic dynamic grid. Claude Code MUST treat this file as the
+gains on a synthetic dynamic grid. Treat this file as the frozen, read-only
 ground truth for:
   - DynamicGraph (synthetic env)
   - PathfindingEnv (reward + termination)
