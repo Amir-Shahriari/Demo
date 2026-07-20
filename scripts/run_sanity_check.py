@@ -2,12 +2,13 @@
 
 Compares greedy rollout on the same cell using:
   Step 1  current project codebase
-  Step 2  V1 legacy source (C:/Users/amirh/Desktop/backups/V1/src on PYTHONPATH)
+  Step 2  V1 legacy source (path supplied via --baseline-src, added to PYTHONPATH)
 
 Saves runs/unified_benchmark_sanity.json.
 """
 from __future__ import annotations
 
+import argparse
 import heapq
 import json
 import os
@@ -34,7 +35,6 @@ PERTURB_STEPS = 5
 MAX_STEPS = 1000
 
 CKPT_PATH = pathlib.Path("runs/agents_v1/warm_seed42_scenseed191664964_s0.pt")
-V1_SRC    = pathlib.Path("C:/Users/amirh/Desktop/backups/V1/src")
 OUT_PATH  = pathlib.Path("runs/unified_benchmark_sanity.json")
 HELPER    = pathlib.Path(__file__).parent / "_sanity_v1_eval.py"
 
@@ -90,6 +90,19 @@ def _greedy_rollout(agent: GNNDQN, g: DynamicGraph, data, src: str, dst: str):
 
 # ── Main ──────────────────────────────────────────────────────────────────────
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument(
+        "--baseline-src", required=True, type=str,
+        help="Path to the V1 legacy qwarm source tree's src/ dir (added to "
+             "PYTHONPATH for the comparison subprocess). This is a "
+             "machine-specific legacy baseline not part of this repo, so "
+             "there is no default — pass it explicitly.",
+    )
+    args = ap.parse_args()
+    v1_src = pathlib.Path(args.baseline_src)
+    if not v1_src.is_dir():
+        sys.exit(f"--baseline-src does not exist or is not a directory: {v1_src}")
+
     print("=" * 64)
     print("TASK 0 — Sanity check")
     print(f"  Cell  : seed={CELL['seed']}  {CELL['source']} -> {CELL['destination']}")
@@ -120,7 +133,7 @@ def main() -> None:
     # ── Step 2: V1 legacy via subprocess ─────────────────────────────────────
     print("\nStep 2  V1 legacy codebase (subprocess) …")
     env_v1 = os.environ.copy()
-    env_v1["PYTHONPATH"] = str(V1_SRC.resolve()) + os.pathsep + env_v1.get("PYTHONPATH", "")
+    env_v1["PYTHONPATH"] = str(v1_src.resolve()) + os.pathsep + env_v1.get("PYTHONPATH", "")
 
     proc = subprocess.run(
         [sys.executable, str(HELPER),
