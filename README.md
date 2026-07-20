@@ -69,6 +69,14 @@ Full training/eval provenance and seeds: `scripts/run_multi_seed_warm_vs_cold.py
 (25×25) and `scripts/run_sweep_50x50.py` (50×50), outer seeds
 `[42, 1337, 2024, 7, 314159]`.
 
+Note: `uv sync --extra dev` (the install path above) does not include
+`qiskit`/`qiskit-aer`, so it cannot reproduce the `oracle_pool="full"`
+warm arm used by these scripts — full-pool training raises an
+`ImportError` on `FaithfulSimulatedQAOA` without it. `make verify-claims`
+and the live demo don't need it (they read committed artefacts / loaded
+checkpoints); only *fresh* full-pool retraining does — in that case run
+`uv sync --extra dev --extra qiskit_backend` first.
+
 ## Troubleshooting
 
 - **Port 8765 already in use:** `uv run python scripts/run_demo.py --port 8766`.
