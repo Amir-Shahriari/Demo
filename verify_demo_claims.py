@@ -15,6 +15,9 @@ SWEEP_25 = ROOT / "runs" / "sweep_phase3_final.json"
 SWEEP_50_1X = ROOT / "runs" / "sweep_50x50" / "sweep_v1_50x50_1x.json"
 SWEEP_50_4X = ROOT / "runs" / "sweep_50x50" / "sweep_v1_50x50_4x.json"
 FLEET = ROOT / "runs" / "fleet_1779277545_seed42" / "fleet_results.json"
+# No artefact exists yet — see SHAPING_HUNT.md and scripts/run_shaping_control.py.
+# Wire the checks below into main() once runs/shaping_control/aggregate.json exists.
+SHAPING_CONTROL = ROOT / "runs" / "shaping_control" / "aggregate.json"
 
 
 def load_json(path: Path):
@@ -163,6 +166,24 @@ def main():
     check_time("A* total_s", astar_s, 17.49, 0.30, "s", failures)
     check_time("GNN total_s", gnn_s, 0.126, 0.50, "s", failures)
     check_ratio("throughput_ratio", tput, 138.5, 0.50, failures)
+
+    # ── Reward-shaping control (SKIPPED — no artefact exists yet) ────────────
+    # Uncomment once runs/shaping_control/aggregate.json has been produced by
+    # `uv run python scripts/run_shaping_control.py --train`. Numbers below
+    # are the paper's claimed values (60% best-arm reach at lambda_shape=2,
+    # p=0.004 vs warm, p=0.75 vs cold) — placeholders to check AGAINST, not
+    # yet confirmed by any run. See SHAPING_HUNT.md for provenance.
+    #
+    # if SHAPING_CONTROL.exists():
+    #     shaping = load_json(SHAPING_CONTROL)
+    #     best_lm = shaping["best_arm_lambda_shape"]
+    #     best = shaping["arms"][str(best_lm)]
+    #     print(f"\nReward-shaping control (best arm lambda_shape={best_lm}):")
+    #     check_count("best-arm reach", best["reach"], 15, 1, best["n_cells"], failures)
+    #     check_ratio("best-arm vs warm McNemar p", best["mcnemar_vs_warm_p"], 0.004, 0.50, failures)
+    #     check_ratio("best-arm vs cold McNemar p", best["mcnemar_vs_cold_p"], 0.75, 0.50, failures)
+    # else:
+    #     print(f"\n[SKIP] Reward-shaping control: {SHAPING_CONTROL} not found")
 
     # ── Summary ────────────────────────────────────────────────────────────
     print("\n===")
